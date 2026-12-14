@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>바이마(BUYMA) 처음 시작하는 분을 위한 10단계 모션 그림책 안내서</title>
+  <meta name="description" content="가입부터 물건 올리기, 일본 배송, 내 통장으로 돈 받기까지! 나노바나나 일러스트와 움직이는 하이퍼프레임 모션그래픽으로 어머니도 쉽게 이해하는 바이마 완전 가이드" />
+  <meta property="og:title" content="바이마(BUYMA) 10단계 모션 그림책 안내서" />
+  <meta property="og:description" content="어려운 말 없이 따뜻한 그림과 움직이는 모션으로 가입부터 첫 정산까지 차근차근 알려드려요." />
+  <meta property="og:image" content="images/scene_01_hero_flow.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-warm: #f5efe6;
+      --text: #1e1d1b;
+      --text-soft: #4e4a44;
+      --muted: #756e65;
+      --border: #e6ddd0;
+      --accent: #b84a27;
+      --accent-soft: #fdf0eb;
+      --accent-dark: #8c3317;
+      --green: #24684d;
+      --green-soft: #eaf5f0;
+      --amber: #9a5b08;
+      --amber-soft: #fef6e6;
+      --red: #a62626;
+      --red-soft: #fdf0f0;
+      --blue: #23538a;
+      --blue-soft: #edf4fc;
+      --gold: #d99316;
+      --radius: 22px;
+      --shadow: 0 10px 30px rgba(45, 34, 22, 0.07);
+      --base-font: 17px;
+      --line-height: 1.78;
+    }
+
+    html[data-font="large"] {
+      --base-font: 20px;
+      --line-height: 1.84;
+    }
+
+    html[data-font="xlarge"] {
+      --base-font: 23px;
+      --line-height: 1.88;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--base-font);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: var(--line-height);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 고정 도우미 바 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(184, 74, 39, 0.16);
+      display: inline-block;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .font-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .font-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .font-btn:hover { background: var(--surface-warm); }
+    .font-btn.active { background: var(--accent); color: #ffffff; }
+
+    .top-pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .top-pill-btn:hover { background: var(--surface-warm); }
+
+    .progress-strip {
+      height: 4px;
+      background: #ece4d8;
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.3s ease;
+    }
+
+    /* 상태 알림 배너 (오류·복사·안내 숨기지 않음) */
+    .status-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 200;
+      background: #231f1b;
+      color: #fffdf8;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .status-toast.warn {
+      background: #8a4b04;
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 26px 18px 96px;
+    }
+
+    /* 히어로 카드 */
+    .hero {
+      background: linear-gradient(155deg, #fffdf9 0%, #f7ede0 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 28px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.9rem;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      margin: 0 0 20px;
+      font-size: 1.03rem;
+      color: var(--text-soft);
+    }
+
+    .hero-lead strong {
+      color: var(--accent-dark);
+      background: linear-gradient(transparent 62%, #f8d8cb 62%);
+      padding: 0 2px;
+    }
+
+    .three-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .point-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .point-icon { font-size: 1.4rem; margin-bottom: 5px; display: block; }
+    .point-title { font-weight: 800; font-size: 0.94rem; margin: 0 0 4px; }
+    .point-desc { margin: 0; font-size: 0.85rem; color: var(--text-soft); line-height: 1.55; }
+
+    /* ============================================================
+       하이퍼프레임(HyperFrames) 모션그래픽 극장
+       ============================================================ */
+    .theater-section {
+      background: #221d18;
+      color: #fdf9f3;
+      border-radius: 28px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 18px 46px rgba(34, 24, 15, 0.22);
+      margin-bottom: 26px;
+      scroll-margin-top: 72px;
+    }
+
+    .theater-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .theater-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hf-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(184, 74, 39, 0.25);
+      border: 1px solid rgba(255, 168, 134, 0.4);
+      color: #ffcdb9;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .hf-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff7a4d;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .theater-heading {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fffaf3;
+    }
+
+    .theater-hint {
+      font-size: 12.5px;
+      color: #cbbda9;
+    }
+
+    /* 16:9 무대 (결정론적 프레임 렌더) */
+    .hf-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #faf7f2;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 245, 232, 0.16);
+      user-select: none;
+    }
+
+    .hf-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      transition: opacity 0.28s ease;
+    }
+
+    /* 상단/하단 부드러운 비네팅(글자 가독성 확보) */
+    .hf-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(28, 22, 17, 0.34) 0%, rgba(28, 22, 17, 0.0) 24%, rgba(28, 22, 17, 0.0) 58%, rgba(24, 18, 13, 0.78) 100%);
+      pointer-events: none;
+    }
+
+    /* 극장 무대 위 메타 정보 줄 (그림과 겹침 0%) */
+    .hf-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hf-scene-badge {
+      background: rgba(255, 245, 232, 0.12);
+      color: #ffe2cc;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 245, 232, 0.18);
+    }
+
+    .hf-frame-readout {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4dec4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* 모션그래픽 오버레이 레이어 */
+    .hf-motion-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* 오버레이 공통 칩/배지/도장 */
+    .mg-chip {
+      position: absolute;
+      background: rgba(255, 253, 248, 0.95);
+      color: #1e1d1b;
+      border: 2px solid #e6d7c4;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(34, 24, 15, 0.18);
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .mg-chip.accent {
+      background: #b84a27;
+      color: #ffffff;
+      border-color: #ffcfb8;
+    }
+
+    .mg-chip.green {
+      background: #24684d;
+      color: #ffffff;
+      border-color: #bce5d3;
+    }
+
+    .mg-chip.red {
+      background: #b02828;
+      color: #ffffff;
+      border-color: #ffc8c8;
+    }
+
+    .mg-chip.amber {
+      background: #a55e06;
+      color: #ffffff;
+      border-color: #ffe3b0;
+    }
+
+    .mg-stamp {
+      position: absolute;
+      right: 22%;
+      top: 11%;
+      border: 4px solid #1d7a54;
+      background: rgba(234, 248, 240, 0.96);
+      color: #155c3e;
+      font-size: 19px;
+      font-weight: 900;
+      padding: 9px 18px;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(20, 88, 60, 0.25);
+      will-change: transform, opacity;
+    }
+
+    .mg-counter-card {
+      position: absolute;
+      background: rgba(255, 253, 248, 0.95);
+      border: 2px solid #e7cfb3;
+      border-radius: 18px;
+      padding: 12px 18px;
+      box-shadow: 0 12px 28px rgba(30, 22, 14, 0.2);
+      text-align: center;
+      will-change: transform, opacity;
+    }
+
+    .mg-counter-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #7c5c3e;
+      margin-bottom: 2px;
+    }
+
+    .mg-counter-val {
+      font-size: 25px;
+      font-weight: 900;
+      color: #8c3317;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .mg-ring-card {
+      position: absolute;
+      background: rgba(255, 253, 248, 0.96);
+      border: 2px solid #e6d7c4;
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(30, 22, 14, 0.22);
+      will-change: transform, opacity;
+    }
+
+    .mg-bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1e1d1b;
+      border: 2px solid #dfd3c3;
+      border-radius: 18px;
+      padding: 10px 15px;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(30, 22, 14, 0.16);
+      max-width: 44%;
+      will-change: transform, opacity;
+    }
+
+    .mg-bubble.jp {
+      background: #fff9ee;
+      border-color: #f0cfa0;
+      color: #5e3b09;
+    }
+
+    .mg-bubble.kr {
+      background: #eaf6f0;
+      border-color: #a9d9c3;
+      color: #174c37;
+    }
+
+    .mg-scan-line {
+      position: absolute;
+      left: 5%;
+      width: 24%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ff512f, #ffae42, transparent);
+      box-shadow: 0 0 12px rgba(255, 81, 47, 0.85);
+      border-radius: 99px;
+      will-change: transform, opacity;
+    }
+
+    /* 데스크톱 무대 하단 자막 오버레이 */
+    .hf-caption-overlay {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 6;
+      background: rgba(24, 19, 15, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 245, 232, 0.18);
+      border-radius: 16px;
+      padding: 13px 18px;
+      color: #ffffff;
+    }
+
+    .hf-cap-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffd8be;
+      margin: 0 0 3px;
+      line-height: 1.35;
+    }
+
+    .hf-cap-body {
+      margin: 0;
+      font-size: 0.93rem;
+      color: #fffaf4;
+      line-height: 1.52;
+    }
+
+    /* 타임라인 스크러버 + 컨트롤 바 */
+    .hf-timeline-wrap {
+      margin-top: 14px;
+    }
+
+    .hf-scrubber {
+      position: relative;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .hf-track {
+      position: relative;
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 245, 232, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hf-track-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e76c45, #f2b04c, #4fb286);
+      border-radius: 999px;
+    }
+
+    .hf-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #e76c45;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .hf-controls {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hf-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .hf-btn {
+      border: 1px solid rgba(255, 245, 232, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fffaf3;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hf-btn:hover {
+      background: rgba(255, 255, 255, 0.17);
+    }
+
+    .hf-btn.primary {
+      background: var(--accent);
+      border-color: #f38a67;
+      color: #ffffff;
+      padding: 8px 17px;
+    }
+
+    .hf-btn.primary:hover {
+      background: #cf552e;
+    }
+
+    .hf-btn.active-toggle {
+      background: var(--green);
+      border-color: #8bd2b3;
+      color: #ffffff;
+    }
+
+    .hf-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #e6d7c5;
+      font-weight: 700;
+    }
+
+    /* 9개 씬 점프 알약 바 (가로 넘침 없이 깔끔하게 줄바꿈) */
+    .hf-scene-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px 0 2px;
+      margin-top: 8px;
+      border-top: 1px solid rgba(255, 245, 232, 0.12);
+    }
+
+    .hf-scene-pill {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 245, 232, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ded2c2;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hf-scene-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .hf-scene-pill.active {
+      background: #fdf0eb;
+      color: var(--accent-dark);
+      border-color: #f5b9a3;
+    }
+
+    /* 모바일 전용 자막 박스 (그림 안 가리도록 무대 아래 분리) */
+    .hf-mobile-caption {
+      display: none;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 245, 232, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    /* 목차 & 진행 현황 카드 */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .toc-card h2,
+    .calc-card h2,
+    .routine-card h2,
+    .glossary-card h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      line-height: 1.38;
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--green-soft);
+      color: var(--green);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .reset-btn {
+      border: 1px solid rgba(36, 104, 77, 0.35);
+      background: #ffffff;
+      color: var(--green);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { background: #dff0e8; }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      background: #fcfaf7;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .toc-link.done {
+      background: var(--green-soft);
+      border-color: #b7decb;
+      color: var(--green);
+    }
+
+    .toc-num {
+      flex-shrink: 0;
+      min-width: 54px;
+      text-align: center;
+      background: var(--surface-warm);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .toc-link.done .toc-num { background: var(--green); color: #ffffff; }
+
+    /* 본문 삽화 카드 (나노바나나3) */
+    .story-figure {
+      margin: 0 0 20px;
+      background: #fbf8f3;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .story-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #f5efe6;
+    }
+
+    .story-figcaption {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid #ede4d8;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .play-scene-link {
+      border: 1px solid #e6c1b3;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .play-scene-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* 각 단계 본문 카드 + 스크롤 등장 모션 */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      scroll-margin-top: 76px;
+      transition: border-color 0.2s ease, opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-card.is-done { border-color: #9ed1ba; }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 2px dashed #efe7db;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .step-card.is-done .step-badge { background: var(--green); }
+
+    .step-title {
+      margin: 0;
+      font-size: 1.38rem;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+
+    .step-check-label {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .step-check-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .step-card.is-done .step-check-label {
+      background: var(--green-soft);
+      border-color: #9ed1ba;
+      color: var(--green);
+    }
+
+    .step-intro { margin: 0 0 18px; color: var(--text-soft); }
+
+    h3.sub-title {
+      font-size: 1.06rem;
+      margin: 22px 0 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nice-list,
+    .num-list {
+      margin: 0 0 16px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .nice-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+    }
+
+    .nice-list li::before {
+      content: "•";
+      position: absolute;
+      left: 7px;
+      top: 0;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 1.1em;
+    }
+
+    .num-list { counter-reset: stepnum; }
+
+    .num-list li {
+      position: relative;
+      padding-left: 38px;
+      margin-bottom: 14px;
+    }
+
+    .num-list li::before {
+      counter-increment: stepnum;
+      content: counter(stepnum);
+      position: absolute;
+      left: 0;
+      top: 3px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prep-list { display: grid; gap: 10px; margin-bottom: 16px; }
+
+    .prep-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fcfaf7;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      cursor: pointer;
+    }
+
+    .prep-item input {
+      width: 21px;
+      height: 21px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .prep-item.checked {
+      background: var(--green-soft);
+      border-color: #b7decb;
+    }
+
+    .prep-item.checked strong {
+      text-decoration: line-through;
+      color: var(--green);
+    }
+
+    /* 알림 박스 */
+    .callout {
+      border-radius: 15px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout-title {
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .callout p { margin: 0; }
+    .callout p + p { margin-top: 8px; }
+    .callout.tip { background: var(--green-soft); border: 1px solid #bfe0d1; color: #194835; }
+    .callout.warn { background: var(--amber-soft); border: 1px solid #f0d7a8; color: #633a05; }
+    .callout.danger { background: var(--red-soft); border: 1px solid #efc5c5; color: #741a1a; }
+    .callout.info { background: var(--blue-soft); border: 1px solid #c5daf2; color: #183b63; }
+
+    .formula-box {
+      background: #fff9f2;
+      border: 2px solid #ecd3b8;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--accent-dark);
+      line-height: 1.65;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .compare-box {
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: #fcfaf7;
+    }
+
+    .compare-box.stop { background: var(--red-soft); border-color: #ebc1c1; }
+    .compare-box.go { background: var(--green-soft); border-color: #b7decb; }
+
+    .compare-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .compare-box.stop .compare-tag { background: var(--red); color: #fff; }
+    .compare-box.go .compare-tag { background: var(--green); color: #fff; }
+    .compare-box h4 { margin: 0 0 8px; font-size: 1.05rem; }
+    .compare-box p { margin: 0; font-size: 0.92rem; color: var(--text-soft); }
+
+    .ship-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .ship-box {
+      background: #fcfaf7;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+    }
+
+    .ship-box h4 { margin: 0 0 6px; font-size: 0.96rem; color: var(--accent-dark); }
+    .ship-box p { margin: 0; font-size: 0.88rem; color: var(--text-soft); line-height: 1.55; }
+
+    /* 일본어 단골 문장 복사 카드 */
+    .phrase-box {
+      background: #fcfaf7;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .phrase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .phrase-label { font-weight: 800; font-size: 0.88rem; color: var(--blue); }
+
+    .copy-btn {
+      border: 1px solid #c5daf2;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: #dceafa; }
+    .phrase-jp { margin: 0 0 4px; font-size: 0.94rem; font-weight: 600; color: var(--text); word-break: normal; overflow-wrap: anywhere; }
+    .phrase-kr { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    /* 쉬운 가격 계산기 */
+    .calc-card {
+      background: linear-gradient(160deg, #ffffff 0%, #f7f3eb 100%);
+      border: 2px solid #e2d4c1;
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin: 26px 0;
+      scroll-margin-top: 76px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+
+    .calc-field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .calc-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid #d8ccbc;
+      border-radius: 12px;
+      padding: 0 12px;
+    }
+
+    .calc-input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 74, 39, 0.12);
+    }
+
+    .calc-input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 11px 4px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .calc-unit {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .calc-result {
+      background: var(--accent-soft);
+      border: 1.5px solid #ebcabd;
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .calc-price-main {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+      line-height: 1.3;
+    }
+
+    .calc-price-sub {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    /* 하루 일과표 & 쉬운 용어 사전 */
+    .routine-card,
+    .glossary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .routine-box {
+      background: #fcfaf7;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+    }
+
+    .routine-time {
+      font-weight: 800;
+      color: var(--accent-dark);
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .routine-box p { margin: 0; font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .gloss-item {
+      background: #fcfaf7;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 15px;
+    }
+
+    .gloss-term { font-weight: 800; color: var(--accent-dark); font-size: 0.93rem; margin-bottom: 3px; }
+    .gloss-def { font-size: 0.88rem; color: var(--text-soft); margin: 0; line-height: 1.5; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .top-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 95;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(184, 74, 39, 0.32);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+    .top-fab:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      .hf-live-dot { animation: none; }
+    }
+
+    /* 반응형 (휴대폰 최적화) */
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 8px 12px; gap: 6px; }
+      .brand-mini { font-size: 0.86rem; }
+      .hide-mobile { display: none !important; }
+      .font-btn { font-size: 12px; padding: 5px 8px; }
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 1.46rem; }
+
+      .theater-section { padding: 14px 13px 14px; border-radius: 20px; }
+      .hf-caption-overlay { display: none; }
+      .hf-mobile-caption { display: block; }
+      .hf-scene-badge { font-size: 11.5px; padding: 4px 10px; }
+      .hf-frame-readout { font-size: 11px; padding: 4px 9px; }
+      .mg-chip { font-size: 10px; padding: 4px 8px; border-width: 1.5px; max-width: 88%; white-space: normal; line-height: 1.25; }
+      .mg-stamp { font-size: 12.5px; padding: 5px 10px; border-width: 2.5px; right: 18%; top: 9%; }
+      .mg-counter-card { padding: 6px 10px; border-radius: 12px; }
+      .mg-counter-label { font-size: 9px; }
+      .mg-counter-val { font-size: 14px; }
+      .mg-ring-card { padding: 6px 9px; gap: 6px; border-radius: 13px; }
+      .mg-ring-card svg { width: 38px; height: 38px; }
+      .mg-bubble { font-size: 10px; padding: 5px 8px; max-width: 62%; line-height: 1.3; }
+      .hf-scene-pill { font-size: 11.5px; padding: 5px 9px; }
+
+      .three-points,
+      .toc-grid,
+      .compare-grid,
+      .ship-grid,
+      .calc-grid,
+      .routine-grid,
+      .glossary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-card { padding: 22px 16px; }
+      .step-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* 인쇄 모드 */
+    @media print {
+      body { background: #ffffff; color: #000000; font-size: 10.5pt; }
+      .topbar, .theater-section, .top-fab, .reset-btn, .copy-btn, .step-check-label, .play-scene-link, .status-toast {
+        display: none !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .hero, .toc-card, .step-card, .calc-card, .routine-card, .glossary-card {
+        box-shadow: none;
+        break-inside: avoid;
+        border: 1px solid #cccccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 도우미 바 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mini">
+        <span class="brand-dot"></span>
+        바이마 10단계 모션 그림책
+      </a>
+      <div class="controls">
+        <a href="#theater" class="top-pill-btn hide-mobile">🎬 모션 극장</a>
+        <div class="font-group" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="font-btn active" data-size="normal">가 보통</button>
+          <button type="button" class="font-btn" data-size="large">가 크게</button>
+          <button type="button" class="font-btn" data-size="xlarge">가 아주 크게</button>
+        </div>
+        <button type="button" class="top-pill-btn hide-mobile" onclick="window.print()">🖨️ 인쇄</button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- 맨 위 큰 그림(결론 먼저) -->
+    <section class="hero">
+      <div class="hero-badge">🎨 나노바나나3 일러스트 · 🎬 하이퍼프레임 모션그래픽 안내서</div>
+      <h1>바이마(BUYMA) 처음 시작하기<br />가입부터 돈 받기까지 10단계</h1>
+      <p class="hero-lead">
+        한 줄로 정리하면, 바이마는 <strong>“일본 손님 대신 한국에서 예쁜 옷·신발·가방을 사서 택배로 보내주고, 심부름값(남는 돈)을 버는 온라인 가게”</strong>입니다.
+        먼저 아래 <strong>움직이는 모션 극장</strong>으로 1분 만에 전체 흐름을 보시고, 그 아래 <strong>큰 글씨 그림책</strong>으로 차근차근 따라 해 보세요.
+      </p>
+
+      <div class="three-points">
+        <div class="point-box">
+          <span class="point-icon">📦</span>
+          <p class="point-title">미리 안 사둬도 돼요</p>
+          <p class="point-desc">집에 물건을 쌓아두지 않고, 사진만 올려뒀다가 주문 오면 그때 사서 보내요.</p>
+        </div>
+        <div class="point-box">
+          <span class="point-icon">🏠</span>
+          <p class="point-title">가게 월세 0원</p>
+          <p class="point-desc">가입비도 월세도 없어요. 물건이 실제로 팔렸을 때만 자릿세(수수료)를 내요.</p>
+        </div>
+        <div class="point-box">
+          <span class="point-icon">🗣️</span>
+          <p class="point-title">일본어 몰라도 괜찮아요</p>
+          <p class="point-desc">화면 자동 번역과 파파고 번역기만 켜두면 일본 손님과도 충분히 대화할 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         하이퍼프레임(HyperFrames) 모션그래픽 극장
+         ============================================================ -->
+    <section class="theater-section" id="theater" aria-label="바이마 하이퍼프레임 모션 극장">
+      <div class="theater-head">
+        <div class="theater-title-wrap">
+          <span class="hf-pill"><span class="hf-live-dot"></span>HYPERFRAMES · 모션 극장</span>
+          <h2 class="theater-heading">1분 만에 보는 바이마 전체 이야기 (9장면)</h2>
+        </div>
+        <span class="theater-hint">스페이스바 = 재생/멈춤 · 타임라인을 손으로 밀어도 움직여요</span>
+      </div>
+
+      <div class="hf-meta-row">
+        <div class="hf-scene-badge" id="hfSceneBadge">장면 1 / 9 · 큰 그림</div>
+        <div class="hf-frame-readout" id="hfFrameReadout">00:00 / 01:12</div>
+      </div>
+
+      <!-- 16:9 프레임 무대 -->
+      <div class="hf-stage" id="hfStage">
+        <img class="hf-bg-img" id="hfBgImg" src="images/scene_01_hero_flow.jpg" alt="바이마 모션 장면 일러스트" />
+        <div class="hf-vignette"></div>
+
+        <!-- 결정론적 SVG/DOM 모션그래픽 레이어 -->
+        <div class="hf-motion-layer" id="hfMotionLayer"></div>
+
+        <!-- 데스크톱 하단 자막 -->
+        <div class="hf-caption-overlay">
+          <p class="hf-cap-title" id="hfCapTitle">일본 손님 대신 한국에서 사서 보내주는 온라인 가게예요</p>
+          <p class="hf-cap-body" id="hfCapBody">물건을 미리 사둘 필요도, 가게 월세도 없어요. 주문이 들어오면 그때 사서 보내고 심부름값을 받습니다.</p>
+        </div>
+      </div>
+
+      <!-- 모바일 전용 자막 (그림을 가리지 않게 분리) -->
+      <div class="hf-mobile-caption" id="hfMobileCaption">
+        <p class="hf-cap-title" id="hfMobTitle">일본 손님 대신 한국에서 사서 보내주는 온라인 가게예요</p>
+        <p class="hf-cap-body" id="hfMobBody">물건을 미리 사둘 필요도, 가게 월세도 없어요. 주문이 들어오면 그때 사서 보내고 심부름값을 받습니다.</p>
+      </div>
+
+      <!-- 타임라인 스크러버 & 컨트롤 -->
+      <div class="hf-timeline-wrap">
+        <div class="hf-scrubber" id="hfScrubber" role="slider" aria-label="영상 시간 이동" aria-valuemin="0" aria-valuemax="72" aria-valuenow="0" tabindex="0">
+          <div class="hf-track">
+            <div class="hf-track-fill" id="hfTrackFill"></div>
+          </div>
+          <div class="hf-thumb" id="hfThumb"></div>
+        </div>
+
+        <div class="hf-controls">
+          <div class="hf-btn-row">
+            <button type="button" class="hf-btn primary" id="hfPlayBtn">⏸ 잠시 멈춤</button>
+            <button type="button" class="hf-btn" id="hfPrevBtn">◀ 이전</button>
+            <button type="button" class="hf-btn" id="hfNextBtn">다음 ▶</button>
+            <button type="button" class="hf-btn" id="hfSpeedBtn">속도 보통 1×</button>
+            <button type="button" class="hf-btn" id="hfVoiceBtn">🔇 읽어주기 꺼짐</button>
+            <button type="button" class="hf-btn" id="hfFullBtn">⛶ 크게 보기</button>
+          </div>
+          <div class="hf-time" id="hfTimeText">장면 1 / 9 · 00:00</div>
+        </div>
+
+        <!-- 9개 씬 빠른 이동 바 -->
+        <div class="hf-scene-pills" id="hfScenePills" aria-label="장면 바로가기"></div>
+      </div>
+    </section>
+
+    <!-- 목차 + 진행 체크 현황 -->
+    <section class="toc-card reveal">
+      <div class="section-eyebrow">아래는 천천히 읽어보는 큰 글씨 그림책이에요</div>
+      <h2>전체 10단계 한눈에 보기</h2>
+      <div class="progress-summary">
+        <span id="progressText">지금까지 11개 단계 중 0개 완료했어요 (각 단계 오른쪽 ‘완료’에 체크해 보세요)</span>
+        <button type="button" class="reset-btn" id="resetProgress">체크 초기화</button>
+      </div>
+      <nav class="toc-grid" aria-label="단계별 목차">
+        <a class="toc-link" href="#step0" data-toc="step0"><span class="toc-num">0단계</span> 시작 전 준비물 챙기기</a>
+        <a class="toc-link" href="#step1" data-toc="step1"><span class="toc-num">1단계</span> 바이마 일반 회원가입</a>
+        <a class="toc-link" href="#step2" data-toc="step2"><span class="toc-num">2단계</span> 사장님 등록 &amp; 본인 확인</a>
+        <a class="toc-link" href="#step3" data-toc="step3"><span class="toc-num">3단계</span> 돈 받을 통장 연결하기</a>
+        <a class="toc-link" href="#step4" data-toc="step4"><span class="toc-num">4단계</span> 첫 물건 올려 개업 허락받기</a>
+        <a class="toc-link" href="#step5" data-toc="step5"><span class="toc-num">5단계</span> 팔 물건 고르고 가격 정하기</a>
+        <a class="toc-link" href="#step6" data-toc="step6"><span class="toc-num">6단계</span> 가게 진열대에 물건 올리기</a>
+        <a class="toc-link" href="#step7" data-toc="step7"><span class="toc-num">7단계</span> 일본 손님 질문에 답하기</a>
+        <a class="toc-link" href="#step8" data-toc="step8"><span class="toc-num">8단계</span> 주문 오면 사서 일본 보내기</a>
+        <a class="toc-link" href="#step9" data-toc="step9"><span class="toc-num">9단계</span> 거래 완료 &amp; 내 통장으로 돈 빼기</a>
+        <a class="toc-link" href="#step10" data-toc="step10"><span class="toc-num">10단계</span> 꼭 피해야 할 5가지 실수</a>
+        <a class="toc-link" href="#calculator"><span class="toc-num">도우미</span> 쉬운 가격 계산기 &amp; 하루 일과</a>
+      </nav>
+    </section>
+
+    <!-- 0단계 -->
+    <article class="step-card reveal" id="step0">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">0단계 · 준비</span>
+          <h2 class="step-title">시작 전에 식탁 위에 꺼내둘 준비물</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step0" />
+          이 단계 완료
+        </label>
+      </div>
+
+      <figure class="story-figure">
+        <img src="images/scene_02_prep_signup.jpg" alt="식탁 위에 가지런히 놓인 여권, 신분증, 주소 서류, 통장, 카드, 노트북 가게 간판 일러스트" loading="lazy" />
+        <figcaption class="story-figcaption">
+          <span>🖼️ <strong>그림으로 보기:</strong> 여권·신분증·주소 서류·통장·카드·이메일만 식탁에 챙겨두면 시작 준비 끝!</span>
+          <button type="button" class="play-scene-link" data-jump-scene="1">🎬 이 장면 모션으로 보기</button>
+        </figcaption>
+      </figure>
+
+      <p class="step-intro">컴퓨터 앞에 앉기 전에 아래 6가지만 먼저 챙겨두시면 중간에 헤매지 않아요. 준비된 것마다 눌러서 체크해 보세요!</p>
+
+      <div class="prep-list">
+        <label class="prep-item">
+          <input type="checkbox" class="prep-check" data-prep="p1" />
+          <span><strong>여권 또는 운전면허증</strong> — 내가 진짜 사람이고 한국에 산다는 걸 확인받는 신분증이에요.</span>
+        </label>
+        <label class="prep-item">
+          <input type="checkbox" class="prep-check" data-prep="p2" />
+          <span><strong>집 주소가 적힌 서류</strong> — 주민등록등본, 공과금 고지서, 은행 우편물 등 (해외 거주자 본인 확인 때 필요할 수 있어요).</span>
+        </label>
+        <label class="prep-item">
+          <input type="checkbox" class="prep-check" data-prep="p3" />
+          <span><strong>이메일 주소 1개</strong> — 구글 지메일(Gmail) 추천! 바이마에서 일본어 알림이 자주 오니 장사용으로 하나 정해두세요.</span>
+        </label>
+        <label class="prep-item">
+          <input type="checkbox" class="prep-check" data-prep="p4" />
+          <span><strong>내 신용카드 또는 체크카드</strong> — 나중에 일본 손님 주문이 들어왔을 때 한국 쇼핑몰에서 물건을 대신 살 카드예요.</span>
+        </label>
+        <label class="prep-item">
+          <input type="checkbox" class="prep-check" data-prep="p5" />
+          <span><strong>돈 받을 통장 정보</strong> — 우리나라 은행의 영문 통장 정보(또는 해외 돈 받는 지갑 ‘페이오니아’).</span>
+        </label>
+        <label class="prep-item">
+          <input type="checkbox" class="prep-check" data-prep="p6" />
+          <span><strong>크롬 브라우저 &amp; 번역기(파파고 등)</strong> — 화면을 한국어로 자동 번역해 보고, 일본어 문장을 만들 때 써요.</span>
+        </label>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-title">💡 잠깐! 사업자등록증이 꼭 있어야 하나요?</div>
+        <p>처음 가입해서 물건 하나 올려보고 익히는 건 <strong>개인</strong>으로도 시작할 수 있어요. 다만 주문이 꾸준히 들어와 본격적으로 장사하시려면, 우리나라 세금 신고를 위해 <strong>개인사업자 등록 + 통신판매업 신고</strong>를 꼭 해두셔야 안전합니다.</p>
+      </div>
+    </article>
+
+    <!-- 1단계 -->
+    <article class="step-card reveal" id="step1">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">1단계 · 가입</span>
+          <h2 class="step-title">바이마 문 열고 ‘일반 회원’ 가입하기</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step1" />
+          이 단계 완료
+        </label>
+      </div>
+      <p class="step-intro">바이마는 먼저 일반 손님으로 가입한 다음, 사장님(판매자)으로 신분을 바꾸는 순서로 진행합니다.</p>
+
+      <ol class="num-list">
+        <li>크롬 인터넷 창에서 <strong>buyma.com</strong> 에 들어갑니다. 일본어가 나오면 화면 빈 곳에 마우스 오른쪽 클릭 → <strong>‘한국어로 번역’</strong>을 누르세요.</li>
+        <li><strong>회원가입(신규 등록)</strong>을 눌러 이메일, 비밀번호, 생년월일, 성별을 차례대로 적습니다.</li>
+        <li><strong>별명(닉네임)을 아주 예쁘고 신중하게 적으세요!</strong> 여기서 적은 별명이 곧 <strong>우리 가게 간판 이름</strong>이 됩니다.</li>
+        <li>적은 이메일함으로 확인 편지가 도착합니다. 편지 속 확인 버튼을 누르면 일반 회원가입 완료!</li>
+      </ol>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠️ 꼭 기억하세요! 가게 이름(닉네임)은 나중에 바꾸기 어려워요</div>
+        <p>대충 숫자나 아무 글자로 넣지 마시고, 처음부터 깔끔하고 기억하기 좋은 영문 가게 이름(예: <strong>SeoulPick</strong>, <strong>BomSelect</strong> 등)으로 정해두세요.</p>
+      </div>
+    </article>
+
+    <!-- 2단계 -->
+    <article class="step-card reveal" id="step2">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">2단계 · 사장님 등록</span>
+          <h2 class="step-title">‘사장님(퍼스널쇼퍼)’ 신청 &amp; 본인 확인</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step2" />
+          이 단계 완료
+        </label>
+      </div>
+      <p class="step-intro">바이마에서는 일본 손님 대신 물건을 사서 보내주는 사장님을 <strong>퍼스널쇼퍼(Personal Shopper)</strong>라고 부릅니다.</p>
+
+      <ol class="num-list">
+        <li>로그인한 뒤 <strong>내 정보(마이페이지)</strong>에서 <strong>‘퍼스널쇼퍼 등록(판매자 신청)’</strong>을 누릅니다.</li>
+        <li><strong>사는 나라</strong>를 <strong>한국(South Korea)</strong>으로 고르고, 내 이름·한국 집 주소(영문)·한국 휴대폰 번호를 적습니다.</li>
+        <li><strong>가게 소개글(프로필)</strong>을 적습니다. 일본 손님에게 첫인상을 주는 간판 글이에요. 아래 문장을 복사해서 쓰셔도 좋습니다.</li>
+        <li><strong>본인 확인(신분증 제출)</strong>을 합니다. 한국에 사는 사장님은 안내에 따라 <strong>여권(또는 운전면허증) 사진과 주소 증빙 서류</strong>를 올려 직원의 확인을 받습니다.</li>
+      </ol>
+
+      <div class="phrase-box">
+        <div class="phrase-head">
+          <span class="phrase-label">📋 가게 소개글 예시 (눌러서 복사)</span>
+          <button type="button" class="copy-btn" data-copy="韓国在住のパーソナルショッパーです。正規店・百貨店・公式オンラインストアにて直接買い付けを行い、丁寧に検品して発送いたします。ご不明な点がございましたら、いつでもお気軽にお問い合わせください。">복사하기</button>
+        </div>
+        <p class="phrase-jp">韓国在住のパーソナルショッパーです。正規店・百貨店・公式オンラインストアにて直接買い付けを行い、丁寧に検品して発送いたします。ご不明な点がございましたら、いつでもお気軽にお問い合わせください。</p>
+        <p class="phrase-kr">뜻: 한국에 살고 있는 퍼스널쇼퍼입니다. 정품 매장·백화점·공식 온라인몰에서 직접 구매하여 꼼꼼히 검사한 뒤 보내드립니다. 궁금한 점이 있으시면 언제든 편하게 물어봐 주세요.</p>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">✅ 본인 확인을 통과하면 좋은 점</div>
+        <p>심사를 통과하면 내 가게 이름 옆에 <strong>‘본인 확인 완료’ 신뢰 딱지</strong>가 붙습니다. 일본 손님들은 이 딱지가 있는 가게를 훨씬 안심하고 주문해요.</p>
+      </div>
+    </article>
+
+    <!-- 3단계 -->
+    <article class="step-card reveal" id="step3">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">3단계 · 통장 연결</span>
+          <h2 class="step-title">번 돈 받을 통장 연결하기 (정산 계좌)</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step3" />
+          이 단계 완료
+        </label>
+      </div>
+
+      <figure class="story-figure">
+        <img src="images/scene_03_bank_review.jpg" alt="엔화 금고에서 한국 은행 통장으로 송금되는 모습과 첫 물건 합격 심사 도장 일러스트" loading="lazy" />
+        <figcaption class="story-figcaption">
+          <span>🖼️ <strong>그림으로 보기:</strong> 왼쪽처럼 엔화 금고에서 한국 통장으로 돈을 받고, 오른쪽처럼 첫 물건 합격 도장을 받으면 개업 완료!</span>
+          <button type="button" class="play-scene-link" data-jump-scene="2">🎬 이 장면 모션으로 보기</button>
+        </figcaption>
+      </figure>
+
+      <p class="step-intro">손님이 낸 돈은 일본 돈(엔화)으로 바이마 내 금고에 쌓입니다. 이 돈을 한국으로 받아오는 방법은 크게 두 가지예요.</p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <span class="compare-tag" style="background: var(--accent); color:#fff;">방법 1 · 제일 단순해요</span>
+          <h4>우리나라 은행 통장으로 바로 받기</h4>
+          <p>내 국민·신한·우리은행 같은 통장의 영문 정보를 바이마에 등록해요.<br /><br />
+          <strong>수수료:</strong> 1번 뺄 때마다 바이마 송금료 <strong>1,000엔</strong> + 한국 은행 수수료(약 1만 원 안팎).<br />
+          👉 조금씩 빼지 말고 <strong>모아서 한 번에</strong> 빼오세요!</p>
+        </div>
+        <div class="compare-box">
+          <span class="compare-tag" style="background: var(--blue); color:#fff;">방법 2 · 해외 몰 여러 개 할 때</span>
+          <h4>중간 지갑(페이오니아) 거쳐 받기</h4>
+          <p>해외 장사 돈을 모아두는 온라인 지갑(Payoneer)을 만들고, 거기서 내 한국 통장으로 옮겨요.<br /><br />
+          <strong>수수료:</strong> 원화로 바꿀 때 환전 수수료(보통 1~2%대)가 붙고, 일정 금액 이상 모아야 뺄 수 있어요.</p>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠️ 영문 정보는 한 글자도 틀리지 않게!</div>
+        <p>내 영문 이름, 은행 영문 이름, 국제 은행 코드(SWIFT 코드), 영문 집 주소를 잘못 적으면 돈이 되돌아가면서 <strong>재송금 수수료 1,000엔</strong>이 또 나갑니다. 거래 은행 앱이나 창구에서 “해외 송금 받을 영문 정보 적어주세요” 해서 그대로 입력해 주세요.</p>
+      </div>
+    </article>
+
+    <!-- 4단계 -->
+    <article class="step-card reveal" id="step4">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">4단계 · 개업 허락</span>
+          <h2 class="step-title">첫 물건 1개 올려서 ‘개업 심사’ 받기</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step4" />
+          이 단계 완료
+        </label>
+      </div>
+      <p class="step-intro">가입하자마자 바로 팔 수 있는 게 아니라, <strong>맨 처음 올리는 물건 딱 1개</strong>를 바이마 본사 직원이 꼼꼼히 검사합니다. 이걸 <strong>초회 출품 심사</strong>라고 해요. (주말 빼고 보통 <strong>3~4일</strong> 걸립니다.)</p>
+
+      <h3 class="sub-title">🔍 본사 직원이 검사하는 3가지</h3>
+      <ul class="nice-list">
+        <li><strong>사는 곳과 보내는 곳이 똑같은가?</strong> — 한국에 산다고 등록했으니, 상품 발송지도 반드시 <strong>한국</strong>으로 적어야 합니다.</li>
+        <li><strong>믿을 만한 정품 판매처인가?</strong> — 첫 물건은 <strong>한국 브랜드 공식몰, 백화점 몰, 확실한 정품 매장</strong> 물건으로 올리세요. (중고장터, 브랜드 없는 보세 옷, 짝퉁 의심 물건은 바로 탈락!)</li>
+        <li><strong>금지 품목이 아닌가?</strong> — 향수·스프레이·배터리 든 전자제품처럼 비행기에 못 싣는 물건은 피하세요.</li>
+      </ul>
+
+      <div class="callout tip">
+        <div class="callout-title">🌿 혹시 심사 보류 메일이 와도 놀라지 마세요!</div>
+        <p>처음엔 한두 번 수정 요청이 오는 일이 흔해요. 바이마에서 온 메일(<code>buyma-desk@...</code>)을 번역해 보면 “여기만 고쳐주세요” 하고 알려주니, 그대로 고쳐서 다시 내면 금방 통과되고 정식 개업이 완료됩니다!</p>
+      </div>
+    </article>
+
+    <!-- 5단계 -->
+    <article class="step-card reveal" id="step5">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">5단계 · 장보기와 계산</span>
+          <h2 class="step-title">어떤 물건을 얼마에 팔까? (선정 &amp; 가격 계산)</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step5" />
+          이 단계 완료
+        </label>
+      </div>
+
+      <figure class="story-figure">
+        <img src="images/scene_04_sourcing_price.jpg" alt="한국 인기 패션 아이템 진열장, 가격 계산 황동 저울, 가죽가방과 니트를 가리키는 일본 세관원 일러스트" loading="lazy" />
+        <figcaption class="story-figcaption">
+          <span>🖼️ <strong>그림으로 보기:</strong> 물건값+택배비+수수료+내 몫을 저울에 맞춰 가격을 정하고, 가죽·니트 관세 예외만 기억하세요!</span>
+          <button type="button" class="play-scene-link" data-jump-scene="3">🎬 이 장면 모션으로 보기</button>
+        </figcaption>
+      </figure>
+
+      <h3 class="sub-title">🛍️ 어떤 물건이 일본에서 잘 팔릴까?</h3>
+      <ul class="nice-list">
+        <li><strong>한국 인기 패션 브랜드</strong>(옷·모자·에코백·지갑), 일본에서 품절됐거나 한국이 더 싼 <strong>운동화·스포츠 브랜드</strong>, 한국 한정판 잡화가 인기가 많아요.</li>
+        <li>먼저 바이마 안에서 <strong>‘인기 순위’</strong>나 <strong>‘찜(하트) 많은 한국 물건’</strong>을 구경해 보세요. “아, 일본 젊은 사람들이 요즘 이런 걸 찾는구나!” 감이 잡힙니다.</li>
+        <li><strong>피해야 할 것</strong>: 출처 불명 물건, 화장품·식품·향수·배터리 제품(세관·비행기 통과가 까다로움), 재고가 1~2개뿐이라 금방 품절될 물건.</li>
+      </ul>
+
+      <h3 class="sub-title">🧮 손해 보지 않는 가격 정하기 공식</h3>
+      <div class="formula-box">
+        바이마 판매 가격 ＝ ① 한국 물건값 ＋ ② 일본 택배비 ＋ ③ 바이마 수수료 ＋ ④ 내 심부름값(남길 돈)
+      </div>
+
+      <ul class="nice-list">
+        <li><strong>바이마 자릿세(성약 수수료)</strong>: 보통 판매가의 <strong>5.5% ~ 7.7%</strong>입니다. <em>(최근 규정 개편으로 금액대에 따라 추가 고정 수수료가 붙을 수 있으니, 꼭 내 마이페이지 ‘수수료 안내’에서 정확한 숫자를 확인하세요!)</em></li>
+        <li><strong>환율 여유분</strong>: 일본 엔화 값이 매일 조금씩 변하니, 오늘 환율보다 살짝 여유를 두고 잡아야 손해를 안 봅니다.</li>
+      </ul>
+
+      <div class="callout warn">
+        <div class="callout-title">🛃 일본 세관 통행세(관세) — 이것만 꼭 알아두세요!</div>
+        <p>• 보통 물건값이 <strong>16,666엔(약 15~16만 원) 이하</strong>면 일본 세관에서 세금이 안 붙어요.</p>
+        <p>• <strong>예외!</strong> <strong>가죽 제품(가죽 가방·지갑·가죽 신발)</strong>과 <strong>니트(털실로 짠 스웨터·가디건 등)·일부 신발류</strong>는 가격이 싸도 세금이 붙을 수 있습니다.</p>
+        <p>• 그래서 물건 올릴 때 <strong>‘관세 포함(세금까지 내가 책임질게요)’</strong>으로 팔지, <strong>‘관세 별도(손님이 받으실 때 택배 기사님께 직접 내세요)’</strong>로 팔지 분명하게 정해두셔야 나중에 다툼이 없어요!</p>
+      </div>
+    </article>
+
+    <!-- 6단계 -->
+    <article class="step-card reveal" id="step6">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">6단계 · 진열하기</span>
+          <h2 class="step-title">가게 진열대에 물건 예쁘게 올리기 (출품)</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step6" />
+          이 단계 완료
+        </label>
+      </div>
+
+      <figure class="story-figure">
+        <img src="images/scene_05_listing_chat.jpg" alt="깔끔한 진열대 상품 사진들과 번역 아이콘을 사이에 두고 미소 지으며 대화하는 일본 손님과 한국 사장님 일러스트" loading="lazy" />
+        <figcaption class="story-figcaption">
+          <span>🖼️ <strong>그림으로 보기:</strong> 깔끔한 사진으로 진열대를 꾸며두면 일본 손님이 말을 걸어와요. 번역기로 웃으며 답해주면 돼요!</span>
+          <button type="button" class="play-scene-link" data-jump-scene="4">🎬 이 장면 모션으로 보기</button>
+        </figcaption>
+      </figure>
+
+      <p class="step-intro">물건과 가격을 정했다면, 이제 바이마의 <strong>‘출품하기’</strong> 화면에 하나씩 채워 넣습니다.</p>
+
+      <ol class="num-list">
+        <li><strong>사진 올리기</strong> — 맨 첫 번째 사진(대표 사진)이 가게 간판입니다! 깨끗하고 물건이 잘 보이게 올려주세요. <em>(주의: 한국 쇼핑몰 모델 사진이나 남의 로고가 박힌 사진을 허락 없이 베끼면 저작권 문제가 생길 수 있어요.)</em></li>
+        <li><strong>제목과 설명 (일본어)</strong> — 브랜드명, 상품 종류, 색깔, 치수(S/M/L, 신발 mm 등)를 정확히 적고, <strong>“주문 전에 재고가 있는지 먼저 물어봐 주세요!”</strong> 문구를 꼭 넣으세요.</li>
+        <li><strong>배송 방법과 걸리는 날짜</strong> — 우체국이나 택배로 보내는 방법, 그리고 걸리는 기간은 너무 촉박하지 않게 <strong>여유 있게(예: 7~14일)</strong> 적어두세요.</li>
+        <li><strong>판매 마감일(출품 기한)</strong> — 물건마다 언제까지 진열할지 날짜가 정해져 있어요. 날짜가 끝나면 진열대에서 내려가니, 계속 팔 물건은 날짜를 연장해 주시면 됩니다.</li>
+      </ol>
+
+      <div class="phrase-box">
+        <div class="phrase-head">
+          <span class="phrase-label">📋 상품 설명에 꼭 넣을 한 줄 (눌러서 복사)</span>
+          <button type="button" class="copy-btn" data-copy="※人気商品のため在庫の変動が激しくなっております。ご注文前に必ず在庫確認のお問い合わせをお願いいたします。">복사하기</button>
+        </div>
+        <p class="phrase-jp">※人気商品のため在庫の変動が激しくなっております。ご注文前に必ず在庫確認のお問い合わせをお願いいたします。</p>
+        <p class="phrase-kr">뜻: ※ 인기 상품이라 재고가 빠르게 변합니다. 주문하시기 전에 꼭 재고 확인 문의를 먼저 부탁드립니다.</p>
+      </div>
+    </article>
+
+    <!-- 7단계 -->
+    <article class="step-card reveal" id="step7">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">7단계 · 손님 응대</span>
+          <h2 class="step-title">일본 손님이 말 걸어오면 답하기 (문의 응대)</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step7" />
+          이 단계 완료
+        </label>
+      </div>
+      <p class="step-intro">물건을 꾸준히 올리다 보면 일본 손님에게서 알림이 울립니다! <em>“이 신발 240 있나요?”</em>, <em>“어느 사이즈가 맞을까요?”</em> 하고 먼저 물어보는 경우가 아주 많아요.</p>
+
+      <ol class="num-list">
+        <li><strong>무조건 먼저 한국 판매처에 들어가 확인하기!</strong> — 어제 있던 물건이 오늘 품절됐거나 가격이 올랐을 수도 있으니 꼭 실시간으로 확인한 뒤 답하세요.</li>
+        <li><strong>최대한 빨리, 따뜻하고 정중하게 답장하기</strong> — 답장이 빠르고 친절할수록 손님이 믿고 바로 주문합니다. 바이마도 답장이 빠른 가게를 더 잘 보여줘요.</li>
+        <li><strong>지킬 수 없는 날짜 약속은 절대 금지!</strong> — “무조건 모레 도착해요!” 대신, “사입 후 꼼꼼히 검사해 보내드리며, 해외 배송 및 통관 사정에 따라 달라질 수 있습니다”처럼 사실대로 부드럽게 안내하세요.</li>
+      </ol>
+
+      <div class="phrase-box">
+        <div class="phrase-head">
+          <span class="phrase-label">📋 재고 있을 때 답장 예시 (눌러서 복사)</span>
+          <button type="button" class="copy-btn" data-copy="お問い合わせいただきありがとうございます。確認いたしましたところ、現在ご希望のカラー・サイズの在庫がございます。ぜひご検討くださいませ。">복사하기</button>
+        </div>
+        <p class="phrase-jp">お問い合わせいただきありがとうございます。確認いたしましたところ、現在ご希望のカラー・サイズの在庫がございます。ぜひご検討くださいませ。</p>
+        <p class="phrase-kr">뜻: 문의해 주셔서 감사합니다. 확인해 본 결과, 현재 원하시는 색상과 사이즈의 재고가 있습니다. 편하게 검토해 보셔요.</p>
+      </div>
+    </article>
+
+    <!-- 8단계 -->
+    <article class="step-card reveal" id="step8">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">8단계 · 매입과 발송</span>
+          <h2 class="step-title">드디어 첫 주문! 사오기 → 검사·포장 → 일본 발송</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step8" />
+          이 단계 완료
+        </label>
+      </div>
+
+      <figure class="story-figure">
+        <img src="images/scene_06_order_pack.jpg" alt="빨간 멈춤 신호등과 초록 결제완료 신호등, 돋보기로 운동화와 니트를 검수하고 가격표를 떼어 비닐과 박스에 포장하는 일러스트" loading="lazy" />
+        <figcaption class="story-figcaption">
+          <span>🖼️ <strong>그림으로 보기 (앞):</strong> 초록불(본주문)이 뜨면 사와서 꼼꼼히 검수하고 가격표 떼고 비닐+상자에 예쁘게 포장해요.</span>
+          <button type="button" class="play-scene-link" data-jump-scene="5">🎬 이 장면 모션으로 보기</button>
+        </figcaption>
+      </figure>
+
+      <h3 class="sub-title">🚦 잠깐! 주문 두 가지를 꼭 구별하세요</h3>
+      <div class="compare-grid">
+        <div class="compare-box stop">
+          <span class="compare-tag">🔴 멈추세요!</span>
+          <h4>가주문 (仮受注 · 입금 대기)</h4>
+          <p>손님이 <strong>아직 돈을 안 낸 상태</strong>예요.<br /><strong>절대 이때 물건을 먼저 사지 마세요!</strong> 손님이 마음을 바꿔 돈을 안 내면 주문이 그냥 취소됩니다.</p>
+        </div>
+        <div class="compare-box go">
+          <span class="compare-tag">🟢 지금 사오세요!</span>
+          <h4>본주문 (受注確定 · 결제 완료)</h4>
+          <p>손님이 <strong>돈까지 다 낸 진짜 주문</strong>이에요.<br />이 표시가 떴을 때 바로 감사 인사를 보내고 한국에서 물건을 사오시면 됩니다!</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">📦 본주문이 들어오면 밟는 5단계</h3>
+      <ol class="num-list">
+        <li><strong>주문 감사 인사 보내기</strong> — “주문해 주셔서 고맙습니다! 지금 바로 정품 매장에서 사와서 꼼꼼히 확인해 보내드릴게요.” 한 통 보내면 손님이 아주 안심합니다.</li>
+        <li><strong>한국에서 물건 사오기(매입)</strong> — 품절되기 전에 서둘러 한국 공식몰이나 매장에서 내 카드로 결제합니다.</li>
+        <li><strong>두 눈으로 꼼꼼히 검사하기(검품)</strong> — 물건이 집에 오면 색깔·사이즈가 맞는지, 얼룩·실밥·흠집은 없는지 살피고, <strong>한국 원화 가격이 적힌 영수증·가격표</strong>는 빼거나 가려주세요.</li>
+        <li><strong>비 안 맞게 예쁘고 튼튼하게 포장하기</strong> — 먼저 깨끗한 비닐에 한 번 싸고, 튼튼한 상자나 이중 포장 봉투에 넣어주세요. 포장이 깔끔하면 좋은 후기가 따라옵니다.</li>
+        <li><strong>일본으로 택배 보내고 ‘발송 통지’ 누르기</strong> — 택배 부치고 받은 <strong>운송장 번호(등기번호)</strong>를 바이마 주문 화면에 꼭 입력하고 ‘발송 통지’ 버튼을 누르세요!</li>
+      </ol>
+
+      <figure class="story-figure" style="margin-top: 20px;">
+        <img src="images/scene_07_shipping_18days.jpg" alt="택배 상자에 바코드 송장을 붙이고 바다를 건너 비행기가 18일 달력 아이콘과 함께 일본 현관 앞에 도착하는 일러스트" loading="lazy" />
+        <figcaption class="story-figcaption">
+          <span>🖼️ <strong>그림으로 보기 (뒤):</strong> 바코드 송장 번호를 꼭 입력하고, 주문 확정 후 <strong>18일 안</strong>에 일본으로 보내면 안전해요!</span>
+          <button type="button" class="play-scene-link" data-jump-scene="6">🎬 이 장면 모션으로 보기</button>
+        </figcaption>
+      </figure>
+
+      <h3 class="sub-title">✈️ 초보자가 많이 쓰는 한국 → 일본 택배 3가지</h3>
+      <div class="ship-grid">
+        <div class="ship-box">
+          <h4>① 우체국 K-Packet</h4>
+          <p>2kg 이하 가벼운 옷·모자·신발에 가장 싸고 추적도 돼요. (보통 3~14일)</p>
+        </div>
+        <div class="ship-box">
+          <h4>② 우체국 EMS</h4>
+          <p>조금 더 비싸지만 빠르고 무거운 물건·고가 물건에 좋아요. (보통 3~7일)</p>
+        </div>
+        <div class="ship-box">
+          <h4>③ 일본 전문 배송대행</h4>
+          <p>주문이 많아지면 큐익스프레스·사가와·OCS 등 물류센터에 맡겨 검사·포장·발송을 편하게 처리해요.</p>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <div class="callout-title">🚨 절대 잊지 말아야 할 「18일 규칙」!</div>
+        <p>주문이 확정된 날부터 <strong>18일 안에</strong> 반드시 발송 통지를 눌러야 합니다.<br />
+        만약 한국 쇼핑몰 배송이 늦어져서 18일을 넘길 것 같으면, <strong>기한이 지나기 전에</strong> 손님께 사정을 정중히 설명하고 바이마에서 <strong>‘발송 기한 연장 신청’</strong>을 해서 손님 허락을 받으세요. 그냥 넘기면 주문이 강제 취소되고 큰 감점을 받습니다!</p>
+      </div>
+    </article>
+
+    <!-- 9단계 -->
+    <article class="step-card reveal" id="step9">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">9단계 · 돈 받기</span>
+          <h2 class="step-title">손님이 물건 받고, 내 통장으로 돈 빼오기 (정산)</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step9" />
+          이 단계 완료
+        </label>
+      </div>
+
+      <figure class="story-figure">
+        <img src="images/scene_08_payout_safety.jpg" alt="선물 상자를 열어보며 환하게 웃는 일본 손님, 황금 신뢰 트로피와 통장에 쌓이는 동전, 아침·낮·저녁 하루 일과 일러스트" loading="lazy" />
+        <figcaption class="story-figcaption">
+          <span>🖼️ <strong>그림으로 보기:</strong> 손님이 별점 후기와 함께 도착 확인을 누르면, 내 통장에 수익과 신뢰 점수가 차곡차곡 쌓여요!</span>
+          <button type="button" class="play-scene-link" data-jump-scene="7">🎬 이 장면 모션으로 보기</button>
+        </figcaption>
+      </figure>
+
+      <ol class="num-list">
+        <li><strong>손님의 도착 확인(거래 완료)</strong> — 일본 손님 집에 택배가 도착해 물건에 이상이 없으면, 손님이 바이마에서 <strong>‘잘 받았어요(거래 완료)’</strong> 버튼을 눌러줍니다.</li>
+        <li><strong>손님이 깜빡하고 안 눌러도 걱정 마세요!</strong> — 해외 배송은 발송 통지 후 <strong>23일이 지나면 자동으로 거래 완료</strong>가 됩니다. <em>(단, 손님이 문제 있다고 ‘결제 보류’를 걸어둔 경우는 제외예요.)</em></li>
+        <li><strong>내 통장으로 돈 빼오기(입금 신청)</strong> — 거래가 완료되면 바이마 금고(입금 목록)에 수수료를 뺀 내 돈이 들어옵니다.</li>
+      </ol>
+
+      <div class="callout info">
+        <div class="callout-title">💰 돈은 자동으로 통장에 들어오지 않아요!</div>
+        <p>바이마 마이페이지 <strong>입금 목록</strong>에서 내가 직접 <strong>‘입금 신청(振込依頼)’</strong> 버튼을 눌러야 3단계에서 연결한 통장으로 송금됩니다. 송금 수수료(1,000엔 등)를 아끼려면 건건이 빼지 마시고, <strong>어느 정도 모였을 때 한 번에</strong> 빼오세요!</p>
+      </div>
+    </article>
+
+    <!-- 10단계 -->
+    <article class="step-card reveal" id="step10">
+      <div class="step-header">
+        <div>
+          <span class="step-badge">10단계 · 가게 지키기</span>
+          <h2 class="step-title">초보자가 꼭 피해야 할 5가지 실수</h2>
+        </div>
+        <label class="step-check-label">
+          <input type="checkbox" class="step-done-check" data-step="step10" />
+          이 단계 완료
+        </label>
+      </div>
+      <p class="step-intro">이 다섯 가지만 조심하시면, 큰 탈 없이 오래오래 단골을 모으며 장사하실 수 있어요.</p>
+
+      <ol class="num-list">
+        <li><strong>“어머, 품절이네요” 취소 남발 금지!</strong> — 손님이 돈 냈는데 못 구해서 취소하면 <strong>‘매입 성공률(신용 점수)’</strong>이 뚝 떨어져요. <strong>90% 이상</strong>을 지키는 게 좋고, 70%대까지 떨어지면 경고를 받거나 가게 문이 닫힐 수도 있습니다.</li>
+        <li><strong>가주문(미입금) 때 미리 물건 사지 않기!</strong> — 반드시 <strong>결제 완료(본주문)</strong> 확인 후 사세요.</li>
+        <li><strong>18일 발송 기한 그냥 넘기지 않기!</strong> — 늦어지면 늦기 전에 미리 <strong>발송 기한 연장 신청</strong>!</li>
+        <li><strong>짝퉁·출처 불명 물건·항공 금지 품목 절대 금지!</strong> — 바이마는 정품 검사가 아주 엄격해서 가짜 물건은 한 번만 걸려도 영구 정지됩니다.</li>
+        <li><strong>사이즈 교환·분실이 걱정될 땐 ‘안심플러스’ 안내하기!</strong> — 바이마에는 손님이 가입하는 <strong>‘안심플러스(あんしんプラス)’</strong>라는 보험 제도가 있어요. 이 보험에 든 손님은 사이즈가 안 맞거나 분실돼도 바이마가 보상을 도와주니, 상품 설명에 가입을 권해두면 서로 마음이 편합니다.</li>
+      </ol>
+    </article>
+
+    <!-- 쉬운 가격 계산기 -->
+    <section class="calc-card reveal" id="calculator">
+      <div class="section-eyebrow">직접 숫자 넣어보기</div>
+      <h2>🧮 어머니도 바로 쓰는 쉬운 가격 계산기</h2>
+      <p class="step-intro" style="margin-bottom: 10px;">한국 물건값과 택배비, 남기고 싶은 돈을 적어보시면 바이마에 얼마(엔)로 올리면 될지 바로 계산해 드려요. <em>(참고용 예시이며 실제 환율·수수료에 따라 달라집니다.)</em></p>
+
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="cCost">① 한국에서 사오는 물건값</label>
+          <div class="calc-input-wrap">
+            <input type="number" id="cCost" value="50000" min="0" step="1000" />
+            <span class="calc-unit">원</span>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label for="cShip">② 일본 보내는 택배비 + 포장비</label>
+          <div class="calc-input-wrap">
+            <input type="number" id="cShip" value="15000" min="0" step="1000" />
+            <span class="calc-unit">원</span>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label for="cProfit">③ 내가 남기고 싶은 심부름값</label>
+          <div class="calc-input-wrap">
+            <input type="number" id="cProfit" value="15000" min="0" step="1000" />
+            <span class="calc-unit">원</span>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label for="cRate">④ 오늘 환율 (100엔당 원화) &amp; 수수료</label>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div class="calc-input-wrap">
+              <input type="number" id="cRate" value="930" min="500" max="2000" step="10" aria-label="100엔당 원화 환율" />
+              <span class="calc-unit">원/100엔</span>
+            </div>
+            <div class="calc-input-wrap">
+              <input type="number" id="cFee" value="7.7" min="0" max="30" step="0.1" aria-label="바이마 수수료 퍼센트" />
+              <span class="calc-unit">%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div style="font-size:0.86rem; font-weight:700; color:var(--accent-dark);">바이마에 올릴 추천 판매가</div>
+        <div class="calc-price-main" id="calcOutJpy">약 9,400엔</div>
+        <div class="calc-price-sub" id="calcOutDetail">원화 환산 약 87,420원</div>
+      </div>
+    </section>
+
+    <!-- 하루 일과표 -->
+    <section class="routine-card reveal">
+      <div class="section-eyebrow">익숙해지면 이렇게 굴러가요</div>
+      <h2>🗓️ 바이마 사장님의 하루 일과표</h2>
+      <div class="routine-grid">
+        <div class="routine-box">
+          <span class="routine-time">☀️ 아침 (10~20분)</span>
+          <p>밤새 들어온 일본 손님 질문을 확인하고, 한국 몰 재고 확인 뒤 빠르게 답장해요. 결제 완료(본주문)가 있으면 바로 사옵니다.</p>
+        </div>
+        <div class="routine-box">
+          <span class="routine-time">🌤️ 낮 (30분~1시간)</span>
+          <p>일본에서 인기 있을 만한 새 물건을 찾아 하루 1~3개씩 차곡차곡 가게에 올려요. 예전에 올린 것 중 품절된 건 내립니다.</p>
+        </div>
+        <div class="routine-box">
+          <span class="routine-time">🌙 저녁 (20~30분)</span>
+          <p>집에 도착한 물건을 꼼꼼히 검사하고 예쁘게 싸서 우체국이나 택배로 보내요. 등기번호를 입력하고 ‘발송 통지’를 누르면 끝!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 쉬운 용어 사전 -->
+    <section class="glossary-card reveal">
+      <div class="section-eyebrow">헷갈릴 때 찾아보는</div>
+      <h2>📘 어려운 말, 아주 쉽게 풀었어요</h2>
+      <div class="glossary-grid">
+        <div class="gloss-item">
+          <div class="gloss-term">퍼스널쇼퍼 (Personal Shopper)</div>
+          <p class="gloss-def">일본 손님 대신 한국에서 예쁜 물건을 사서 보내주는 ‘심부름 사장님(판매자)’이에요.</p>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">무재고 판매</div>
+          <p class="gloss-def">물건을 미리 사서 쌓아두지 않고, 주문이 들어온 뒤에 사서 보내는 안전한 방식이에요.</p>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">출품 (出品)</div>
+          <p class="gloss-def">내 바이마 가게 진열대에 팔 물건의 사진과 설명을 올려두는 일이에요.</p>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">가주문 vs 본주문</div>
+          <p class="gloss-def">가주문은 아직 돈 안 낸 ‘찜’, 본주문은 돈까지 다 낸 ‘진짜 주문’이에요.</p>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">관세 (関税)</div>
+          <p class="gloss-def">물건이 한국에서 일본으로 국경을 넘을 때 일본 세관에 내는 ‘통행세’예요.</p>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">매입 성공률 (買付成功率)</div>
+          <p class="gloss-def">주문 들어온 물건을 품절 안 내고 제대로 보내준 비율(가게 신용 점수)이에요.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>바이마(BUYMA) 초보자 10단계 모션 그림책 안내서</strong></p>
+      <p>수수료·배송 정책 등 세부 규정은 바이마 본사 정책에 따라 바뀔 수 있으니, 활동 전 바이마 마이페이지의 최신 안내도 함께 확인해 주세요.</p>
+    </footer>
+  </main>
+
+  <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
+  <button type="button" class="top-fab" id="topFab" aria-label="맨 위로 이동">↑ 맨 위로</button>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_FONT = "buyma_guide_font_v2";
+      const STORAGE_STEPS = "buyma_guide_steps_v2";
+      const STORAGE_PREP = "buyma_guide_prep_v2";
+
+      // 공통 안내 토스트 (예외나 오류를 숨기지 않고 친절히 안내)
+      const toastEl = document.getElementById("statusToast");
+      let toastTimer = null;
+      function showToast(msg, isWarn) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.toggle("warn", Boolean(isWarn));
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2800);
+      }
+
+      function safeStoreGet(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (err) {
+          showToast("이 브라우저 설정에서는 저장 기능이 제한돼 새로고침 시 체크가 초기화될 수 있어요.", true);
+          return fallback;
+        }
+      }
+
+      function safeStoreSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (err) {
+          showToast("브라우저 저장 공간이 잠겨 있어 설정을 기억하지 못했어요.", true);
+        }
+      }
+
+      function safeStoreRemove(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (err) {
+          showToast("저장 기록 지우기가 이 브라우저에서 제한돼 있어요.", true);
+        }
+      }
+
+      // ============================================================
+      // 1. 하이퍼프레임(HyperFrames) 결정론적 모션그래픽 엔진
+      // ============================================================
+      const clamp01 = function (v) { return Math.max(0, Math.min(1, v)); };
+      const easeOutCubic = function (t) { return 1 - Math.pow(1 - clamp01(t), 3); };
+      const easeOutBack = function (t) {
+        const x = clamp01(t);
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      };
+      const seg = function (p, start, end) { return clamp01((p - start) / (end - start)); };
+
+      const SCENES = [
+        {
+          id: 0,
+          short: "1. 큰 그림",
+          badge: "장면 1 / 9 · 바이마가 뭐예요?",
+          img: "images/scene_01_hero_flow.jpg",
+          duration: 8,
+          camera: function (p) {
+            return "scale(" + (1.02 + p * 0.06).toFixed(4) + ") translate(" + (-1.2 + p * 2.4).toFixed(2) + "%, 0%)";
+          },
+          title: "일본 손님 대신 한국에서 사서 보내주는 온라인 가게예요",
+          body: "물건을 미리 사둘 필요도, 가게 월세도 0원! 주문이 들어오면 그때 사서 보내고 심부름값을 받아요.",
+          buildHtml: function () {
+            return (
+              '<svg viewBox="0 0 1000 562" style="position:absolute;inset:0;width:100%;height:100%;">' +
+                '<path id="s1Path" d="M 740 245 Q 500 55 245 215" fill="none" stroke="#b84a27" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.65" />' +
+                '<g id="s1Plane">' +
+                  '<circle r="22" fill="#fffaf3" stroke="#b84a27" stroke-width="3" />' +
+                  '<text x="0" y="7" text-anchor="middle" font-size="22">✈️</text>' +
+                '</g>' +
+              '</svg>' +
+              '<div class="mg-chip accent" id="s1c1" style="left:6%; top:16%;">📦 미리 안 사둬도 OK</div>' +
+              '<div class="mg-chip green" id="s1c2" style="left:38%; top:14%;">🏠 가게 월세 0원</div>' +
+              '<div class="mg-chip" id="s1c3" style="right:6%; top:16%;">🗣️ 번역기면 충분해요</div>'
+            );
+          },
+          update: function (p, layer) {
+            const c1 = layer.querySelector("#s1c1");
+            const c2 = layer.querySelector("#s1c2");
+            const c3 = layer.querySelector("#s1c3");
+            const plane = layer.querySelector("#s1Plane");
+            const path = layer.querySelector("#s1Path");
+            [ [c1, 0.05, 0.25], [c2, 0.22, 0.42], [c3, 0.40, 0.60] ].forEach(function (item) {
+              const e = easeOutBack(seg(p, item[1], item[2]));
+              item[0].style.opacity = clamp01(seg(p, item[1], item[1] + 0.12));
+              item[0].style.transform = "translateY(" + ((1 - e) * 20).toFixed(1) + "px) scale(" + (0.85 + 0.15 * e).toFixed(3) + ")";
+            });
+            if (path && plane) {
+              const totalLen = path.getTotalLength();
+              const pt = path.getPointAtLength(totalLen * easeOutCubic(seg(p, 0.08, 0.92)));
+              plane.setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ")");
+            }
+          }
+        },
+        {
+          id: 1,
+          short: "2. 준비·가입",
+          badge: "장면 2 / 9 · 0~2단계 준비물·가입·본인확인",
+          img: "images/scene_02_prep_signup.jpg",
+          duration: 8,
+          camera: function (p) {
+            return "scale(" + (1.07 - p * 0.05).toFixed(4) + ") translate(0%, " + (1.0 - p * 2.0).toFixed(2) + "%)";
+          },
+          title: "여권·통장·카드 챙겨서 가입하고 ‘본인 확인’ 받기",
+          body: "가게 간판이 되는 별명(닉네임)은 바꾸기 어려우니 신중히! 신분증 확인이 끝나면 신뢰 딱지가 붙어요.",
+          buildHtml: function () {
+            return (
+              '<div class="mg-chip" id="s2c1" style="left:5%; top:18%;">✓ 여권·신분증</div>' +
+              '<div class="mg-chip" id="s2c2" style="left:5%; top:32%;">✓ 집 주소 서류</div>' +
+              '<div class="mg-chip" id="s2c3" style="left:5%; top:46%;">✓ 카드·통장·이메일</div>' +
+              '<div class="mg-chip green" id="s2shield" style="right:6%; top:20%;">🛡️ 본인 확인 완료 딱지!</div>' +
+              '<div class="mg-chip amber" id="s2nick" style="right:6%; top:35%;">⚠️ 가게 이름(닉네임)은 신중히!</div>'
+            );
+          },
+          update: function (p, layer) {
+            [ ["#s2c1", 0.05], ["#s2c2", 0.18], ["#s2c3", 0.31], ["#s2shield", 0.45], ["#s2nick", 0.60] ].forEach(function (row) {
+              const el = layer.querySelector(row[0]);
+              const e = easeOutBack(seg(p, row[1], row[1] + 0.18));
+              el.style.opacity = clamp01(seg(p, row[1], row[1] + 0.10));
+              el.style.transform = "translateX(" + ((1 - e) * -18).toFixed(1) + "px) scale(" + (0.88 + 0.12 * e).toFixed(3) + ")";
+            });
+          }
+        },
+        {
+          id: 2,
+          short: "3. 통장·심사",
+          badge: "장면 3 / 9 · 3~4단계 통장 연결 & 첫 물건 심사",
+          img: "images/scene_03_bank_review.jpg",
+          duration: 8,
+          camera: function (p) {
+            return "scale(" + (1.03 + p * 0.05).toFixed(4) + ") translate(" + (1.5 - p * 3.0).toFixed(2) + "%, 0%)";
+          },
+          title: "돈 받을 통장 연결하고, 첫 물건 1개로 개업 심사 통과!",
+          body: "송금 수수료(1,000엔)를 아끼려면 모아서 한 번에! 첫 물건은 정품 공식몰 상품으로 올리면 3~4일 뒤 통과돼요.",
+          buildHtml: function () {
+            return (
+              '<div class="mg-chip" id="s3bank" style="left:5%; top:18%;">🏦 송금료 1,000엔 · 모아서 한 번에!</div>' +
+              '<div class="mg-chip accent" id="s3first" style="left:5%; top:32%;">📦 발송지는 한국 · 정품 공식몰로!</div>' +
+              '<div class="mg-stamp" id="s3stamp">합격! 개업 완료 ✓</div>'
+            );
+          },
+          update: function (p, layer) {
+            const bank = layer.querySelector("#s3bank");
+            const first = layer.querySelector("#s3first");
+            const stamp = layer.querySelector("#s3stamp");
+            const e1 = easeOutCubic(seg(p, 0.06, 0.25));
+            const e2 = easeOutCubic(seg(p, 0.22, 0.42));
+            const e3 = easeOutBack(seg(p, 0.42, 0.62));
+            bank.style.opacity = e1;
+            bank.style.transform = "translateY(" + ((1 - e1) * 16).toFixed(1) + "px)";
+            first.style.opacity = e2;
+            first.style.transform = "translateY(" + ((1 - e2) * 16).toFixed(1) + "px)";
+            stamp.style.opacity = clamp01(seg(p, 0.42, 0.50));
+            stamp.style.transform = "rotate(-7deg) scale(" + (1.65 - 0.65 * e3).toFixed(3) + ")";
+          }
+        },
+        {
+          id: 3,
+          short: "4. 가격·관세",
+          badge: "장면 4 / 9 · 5단계 물건 고르기 · 가격 계산 · 관세",
+          img: "images/scene_04_sourcing_price.jpg",
+          duration: 8,
+          camera: function (p) {
+            return "scale(" + (1.02 + p * 0.06).toFixed(4) + ") translate(0%, " + (-0.8 + p * 1.6).toFixed(2) + "%)";
+          },
+          title: "물건값 + 택배비 + 수수료 + 내 몫을 다 더해 가격 정하기",
+          body: "일본은 보통 16,666엔 아래면 관세가 없지만, 가죽 제품과 니트는 예외라 꼭 ‘관세 포함/별도’를 표시해요!",
+          buildHtml: function () {
+            return (
+              '<div class="mg-chip" id="s4f1" style="left:5%; top:16%;">① 물건값 + ② 택배비 + ③ 수수료 + ④ 내 몫</div>' +
+              '<div class="mg-counter-card" id="s4calc" style="left:36%; top:31%;">' +
+                '<div class="mg-counter-label">손해 안 보는 추천 판매가</div>' +
+                '<div class="mg-counter-val" id="s4val">¥0</div>' +
+              '</div>' +
+              '<div class="mg-chip amber" id="s4duty" style="right:5%; top:16%;">🛃 16,666엔 면세 · 가죽/니트 예외!</div>'
+            );
+          },
+          update: function (p, layer) {
+            const f1 = layer.querySelector("#s4f1");
+            const calc = layer.querySelector("#s4calc");
+            const val = layer.querySelector("#s4val");
+            const duty = layer.querySelector("#s4duty");
+            const e1 = easeOutCubic(seg(p, 0.05, 0.24));
+            const e2 = easeOutBack(seg(p, 0.22, 0.45));
+            const e3 = easeOutBack(seg(p, 0.50, 0.70));
+            const yen = Math.round(9400 * easeOutCubic(seg(p, 0.24, 0.65)));
+            f1.style.opacity = e1;
+            f1.style.transform = "translateY(" + ((1 - e1) * 14).toFixed(1) + "px)";
+            calc.style.opacity = clamp01(seg(p, 0.20, 0.30));
+            calc.style.transform = "scale(" + (0.85 + 0.15 * e2).toFixed(3) + ")";
+            val.textContent = "¥" + yen.toLocaleString("ko-KR");
+            duty.style.opacity = clamp01(seg(p, 0.50, 0.60));
+            duty.style.transform = "scale(" + (0.9 + 0.1 * e3).toFixed(3) + ")";
+          }
+        },
+        {
+          id: 4,
+          short: "5. 올리기·대화",
+          badge: "장면 5 / 9 · 6~7단계 진열대 올리기 & 손님 문의 답장",
+          img: "images/scene_05_listing_chat.jpg",
+          duration: 8,
+          camera: function (p) {
+            return "scale(" + (1.06 - p * 0.05).toFixed(4) + ") translate(" + (-1.0 + p * 2.0).toFixed(2) + "%, 0%)";
+          },
+          title: "예쁜 사진으로 올리고, 손님 질문엔 재고 확인 후 빨리 답장!",
+          body: "일본 손님은 사기 전에 재고를 꼭 물어봐요. 한국 몰에서 재고를 먼저 확인하고 번역기로 친절히 답해 주세요.",
+          buildHtml: function () {
+            return (
+              '<div class="mg-bubble jp" id="s5q" style="right:28%; top:15%;">🇯🇵 “이 운동화 240 지금 재고 있나요?”</div>' +
+              '<div class="mg-bubble kr" id="s5a" style="right:5%; top:33%;">🇰🇷 “네! 방금 확인했어요. 정품 새상품 있어요 ✓”</div>' +
+              '<div class="mg-chip green" id="s5tip" style="left:5%; top:16%;">⚡ 답장이 빠를수록 가게 점수가 쑥쑥!</div>'
+            );
+          },
+          update: function (p, layer) {
+            [ ["#s5tip", 0.06], ["#s5q", 0.18], ["#s5a", 0.45] ].forEach(function (row) {
+              const el = layer.querySelector(row[0]);
+              const e = easeOutBack(seg(p, row[1], row[1] + 0.20));
+              el.style.opacity = clamp01(seg(p, row[1], row[1] + 0.10));
+              el.style.transform = "translateY(" + ((1 - e) * 16).toFixed(1) + "px) scale(" + (0.9 + 0.1 * e).toFixed(3) + ")";
+            });
+          }
+        },
+        {
+          id: 5,
+          short: "6. 주문·검품",
+          badge: "장면 6 / 9 · 8단계(앞) 가주문 멈춤! 본주문 사입·검품·포장",
+          img: "images/scene_06_order_pack.jpg",
+          duration: 8,
+          camera: function (p) {
+            return "scale(" + (1.02 + p * 0.06).toFixed(4) + ") translate(" + (1.2 - p * 2.4).toFixed(2) + "%, 0%)";
+          },
+          title: "가주문엔 멈춤! ‘결제 완료’ 뜨면 사와서 꼼꼼히 검사·포장",
+          body: "돈 낸 게 확인되면 바로 사와서 불량 없는지 살펴보고, 한국 가격표는 뗀 뒤 비닐+상자에 예쁘게 싸요.",
+          buildHtml: function () {
+            return (
+              '<div class="mg-chip red" id="s6stop" style="left:5%; top:16%;">🔴 가주문(미입금) — 절대 먼저 사지 마세요!</div>' +
+              '<div class="mg-chip green" id="s6go" style="left:5%; top:31%;">🟢 본주문(결제 완료) — 지금 사오세요!</div>' +
+              '<div class="mg-chip" id="s6pack" style="right:5%; top:16%;">🔍 검품 → ✂️ 가격표 제거 → 📦 비닐·박스 포장</div>'
+            );
+          },
+          update: function (p, layer) {
+            const stop = layer.querySelector("#s6stop");
+            const go = layer.querySelector("#s6go");
+            const pack = layer.querySelector("#s6pack");
+            const e1 = easeOutCubic(seg(p, 0.05, 0.22));
+            const e2 = easeOutBack(seg(p, 0.32, 0.52));
+            const e3 = easeOutBack(seg(p, 0.55, 0.74));
+            stop.style.opacity = e1 * (p > 0.36 ? 0.55 : 1);
+            go.style.opacity = clamp01(seg(p, 0.32, 0.42));
+            go.style.transform = "scale(" + (0.88 + 0.12 * e2).toFixed(3) + ")";
+            pack.style.opacity = clamp01(seg(p, 0.55, 0.65));
+            pack.style.transform = "translateY(" + ((1 - e3) * 14).toFixed(1) + "px)";
+          }
+        },
+        {
+          id: 6,
+          short: "7. 배송·18일",
+          badge: "장면 7 / 9 · 8단계(뒤) 우체국 발송 & 18일 규칙",
+          img: "images/scene_07_shipping_18days.jpg",
+          duration: 8,
+          camera: function (p) {
+            return "scale(" + (1.03 + p * 0.05).toFixed(4) + ") translate(" + (-1.6 + p * 3.2).toFixed(2) + "%, 0%)";
+          },
+          title: "우체국(K-Packet·EMS)으로 보내고 ‘18일 안에’ 발송 통지!",
+          body: "등기번호를 꼭 입력해 주세요. 만약 18일을 넘길 것 같으면 지나기 전에 미리 ‘발송 기한 연장’을 신청해요.",
+          buildHtml: function () {
+            return (
+              '<div class="mg-scan-line" id="s7scan" style="top:56%;"></div>' +
+              '<div class="mg-ring-card" id="s7ring" style="right:6%; top:16%;">' +
+                '<svg width="56" height="56" viewBox="0 0 60 60">' +
+                  '<circle cx="30" cy="30" r="24" fill="none" stroke="#efe4d6" stroke-width="6" />' +
+                  '<circle id="s7arc" cx="30" cy="30" r="24" fill="none" stroke="#b84a27" stroke-width="6" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 30 30)" />' +
+                  '<text id="s7days" x="30" y="35" text-anchor="middle" font-size="15" font-weight="900" fill="#8c3317">0일</text>' +
+                '</svg>' +
+                '<div><div style="font-size:12px;font-weight:800;color:#8c3317;">발송 마감 기한</div><div style="font-size:14px;font-weight:900;color:#1e1d1b;">18일 이내 발송!</div></div>' +
+              '</div>' +
+              '<div class="mg-chip" id="s7post" style="left:5%; top:16%;">📮 K-Packet(2kg↓) · EMS · 일본 배송대행</div>'
+            );
+          },
+          update: function (p, layer) {
+            const arc = layer.querySelector("#s7arc");
+            const days = layer.querySelector("#s7days");
+            const ring = layer.querySelector("#s7ring");
+            const post = layer.querySelector("#s7post");
+            const scan = layer.querySelector("#s7scan");
+            const progress = easeOutCubic(seg(p, 0.10, 0.78));
+            const dayNum = Math.round(18 * progress);
+            if (arc) arc.setAttribute("stroke-dashoffset", (150.8 * (1 - progress)).toFixed(1));
+            if (days) days.textContent = dayNum + "일";
+            ring.style.opacity = clamp01(seg(p, 0.05, 0.18));
+            post.style.opacity = clamp01(seg(p, 0.08, 0.24));
+            if (scan) {
+              const osc = Math.sin(p * Math.PI * 5);
+              scan.style.transform = "translateY(" + (osc * 22).toFixed(1) + "px)";
+              scan.style.opacity = p < 0.7 ? 0.9 : 0;
+            }
+          }
+        },
+        {
+          id: 7,
+          short: "8. 정산·입금",
+          badge: "장면 8 / 9 · 9단계 거래 완료(23일 자동) & 내 통장으로 빼오기",
+          img: "images/scene_08_payout_safety.jpg",
+          duration: 8,
+          camera: function (p) {
+            return "scale(" + (1.02 + p * 0.06).toFixed(4) + ") translate(" + (1.2 - p * 2.4).toFixed(2) + "%, 0%)";
+          },
+          title: "손님이 잘 받으면 돈이 쌓여요! ‘입금 신청’ 버튼으로 내 통장에 쏙",
+          body: "손님이 도착 버튼을 안 눌러도 해외 배송은 23일 뒤 자동 완료! 돈이 모이면 직접 ‘입금 신청’ 버튼을 눌러 받아요.",
+          buildHtml: function () {
+            return (
+              '<div class="mg-chip green" id="s8auto" style="left:5%; top:16%;">✅ 도착 확인 (미클릭 시 23일 자동 완료)</div>' +
+              '<div class="mg-counter-card" id="s8box" style="left:36%; top:24%;">' +
+                '<div class="mg-counter-label">바이마 내 금고 잔액 (예시)</div>' +
+                '<div class="mg-counter-val" id="s8yen">¥0</div>' +
+              '</div>' +
+              '<div class="mg-chip accent" id="s8btn" style="right:5%; top:16%;">💰 직접 ‘입금 신청’ 눌러야 통장에 입금!</div>'
+            );
+          },
+          update: function (p, layer) {
+            const auto = layer.querySelector("#s8auto");
+            const box = layer.querySelector("#s8box");
+            const yenEl = layer.querySelector("#s8yen");
+            const btn = layer.querySelector("#s8btn");
+            const e1 = easeOutCubic(seg(p, 0.05, 0.22));
+            const e2 = easeOutBack(seg(p, 0.18, 0.40));
+            const e3 = easeOutBack(seg(p, 0.50, 0.72));
+            const money = Math.round(128500 * easeOutCubic(seg(p, 0.20, 0.75)));
+            auto.style.opacity = e1;
+            box.style.opacity = clamp01(seg(p, 0.16, 0.28));
+            box.style.transform = "scale(" + (0.86 + 0.14 * e2).toFixed(3) + ")";
+            yenEl.textContent = "¥" + money.toLocaleString("ko-KR");
+            btn.style.opacity = clamp01(seg(p, 0.50, 0.62));
+            btn.style.transform = "scale(" + (0.9 + 0.1 * e3).toFixed(3) + ")";
+          }
+        },
+        {
+          id: 8,
+          short: "9. 5대 수칙",
+          badge: "장면 9 / 9 · 10단계 가게 지키는 5가지 & 하루 일과",
+          img: "images/scene_08_payout_safety.jpg",
+          duration: 8,
+          camera: function (p) {
+            return "scale(" + (1.07 - p * 0.06).toFixed(4) + ") translate(0%, 0%)";
+          },
+          title: "매입 성공률 90% 이상 지키면 오래오래 탄탄한 단골 가게!",
+          body: "아침엔 문의 답장 · 낮엔 새 물건 1~3개 올리기 · 저녁엔 택배 발송! 이 리듬만 익히면 누구나 할 수 있어요.",
+          buildHtml: function () {
+            return (
+              '<div class="mg-ring-card" id="s9ring" style="left:5%; top:16%;">' +
+                '<svg width="56" height="56" viewBox="0 0 60 60">' +
+                  '<circle cx="30" cy="30" r="24" fill="none" stroke="#e4efe9" stroke-width="6" />' +
+                  '<circle id="s9arc" cx="30" cy="30" r="24" fill="none" stroke="#24684d" stroke-width="6" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 30 30)" />' +
+                  '<text id="s9pct" x="30" y="35" text-anchor="middle" font-size="14" font-weight="900" fill="#1b5940">0%</text>' +
+                '</svg>' +
+                '<div><div style="font-size:12px;font-weight:800;color:#24684d;">가게 신용 점수</div><div style="font-size:14px;font-weight:900;color:#1e1d1b;">매입 성공률 90%↑</div></div>' +
+              '</div>' +
+              '<div class="mg-chip" id="s9r1" style="right:5%; top:16%;">☀️ 아침: 질문 답장·주문 사오기</div>' +
+              '<div class="mg-chip" id="s9r2" style="right:5%; top:31%;">🌤️ 낮: 새 물건 1~3개 올리기</div>' +
+              '<div class="mg-chip green" id="s9r3" style="right:5%; top:46%;">🌙 저녁: 검사·포장·택배 보내기</div>'
+            );
+          },
+          update: function (p, layer) {
+            const arc = layer.querySelector("#s9arc");
+            const pctEl = layer.querySelector("#s9pct");
+            const prog = easeOutCubic(seg(p, 0.08, 0.65));
+            const pctVal = Math.round(95 * prog);
+            if (arc) arc.setAttribute("stroke-dashoffset", (150.8 * (1 - 0.95 * prog)).toFixed(1));
+            if (pctEl) pctEl.textContent = pctVal + "%";
+            [ ["#s9r1", 0.18], ["#s9r2", 0.36], ["#s9r3", 0.54] ].forEach(function (row) {
+              const el = layer.querySelector(row[0]);
+              const e = easeOutBack(seg(p, row[1], row[1] + 0.18));
+              el.style.opacity = clamp01(seg(p, row[1], row[1] + 0.10));
+              el.style.transform = "translateX(" + ((1 - e) * 18).toFixed(1) + "px)";
+            });
+          }
+        }
+      ];
+
+      const totalDuration = SCENES.reduce(function (sum, s) { return sum + s.duration; }, 0);
+      const sceneStarts = [];
+      let acc = 0;
+      SCENES.forEach(function (s) {
+        sceneStarts.push(acc);
+        acc += s.duration;
+      });
+
+      const hfStage = document.getElementById("hfStage");
+      const hfBgImg = document.getElementById("hfBgImg");
+      const hfMotionLayer = document.getElementById("hfMotionLayer");
+      const hfSceneBadge = document.getElementById("hfSceneBadge");
+      const hfFrameReadout = document.getElementById("hfFrameReadout");
+      const hfCapTitle = document.getElementById("hfCapTitle");
+      const hfCapBody = document.getElementById("hfCapBody");
+      const hfMobTitle = document.getElementById("hfMobTitle");
+      const hfMobBody = document.getElementById("hfMobBody");
+      const hfScrubber = document.getElementById("hfScrubber");
+      const hfTrackFill = document.getElementById("hfTrackFill");
+      const hfThumb = document.getElementById("hfThumb");
+      const hfPlayBtn = document.getElementById("hfPlayBtn");
+      const hfPrevBtn = document.getElementById("hfPrevBtn");
+      const hfNextBtn = document.getElementById("hfNextBtn");
+      const hfSpeedBtn = document.getElementById("hfSpeedBtn");
+      const hfVoiceBtn = document.getElementById("hfVoiceBtn");
+      const hfFullBtn = document.getElementById("hfFullBtn");
+      const hfTimeText = document.getElementById("hfTimeText");
+      const hfScenePills = document.getElementById("hfScenePills");
+
+      let currentTime = 0;
+      let activeSceneIndex = -1;
+      let isPlaying = true;
+      let isInView = true;
+      let rafId = null;
+      let lastTs = null;
+      const speeds = [0.75, 1.0, 1.3];
+      const speedLabels = ["천천히 0.75×", "보통 1×", "빠르게 1.3×"];
+      let speedIdx = 1;
+      let voiceEnabled = false;
+
+      function fmtTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function speakScene(scene) {
+        if (!voiceEnabled) return;
+        if (!("speechSynthesis" in window)) {
+          showToast("이 브라우저는 음성 읽어주기 기능을 지원하지 않아요.", true);
+          voiceEnabled = false;
+          hfVoiceBtn.textContent = "🔇 읽어주기 미지원";
+          hfVoiceBtn.classList.remove("active-toggle");
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(scene.title + ". " + scene.body);
+          u.lang = "ko-KR";
+          u.rate = speeds[speedIdx] <= 0.8 ? 0.85 : 0.96;
+          window.speechSynthesis.speak(u);
+        } catch (err) {
+          showToast("음성 읽어주기 중 오류가 생겨 자막으로만 보여드려요.", true);
+        }
+      }
+
+      // 씬 점프 알약 생성
+      SCENES.forEach(function (scene, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hf-scene-pill";
+        btn.textContent = scene.short;
+        btn.addEventListener("click", function () {
+          jumpToScene(idx, true);
+        });
+        hfScenePills.appendChild(btn);
+      });
+
+      function findSceneAt(t) {
+        for (let i = SCENES.length - 1; i >= 0; i--) {
+          if (t >= sceneStarts[i]) return i;
+        }
+        return 0;
+      }
+
+      function renderAt(t) {
+        currentTime = Math.max(0, Math.min(totalDuration - 0.001, t));
+        const idx = findSceneAt(currentTime);
+        const scene = SCENES[idx];
+        const localT = currentTime - sceneStarts[idx];
+        const p = clamp01(localT / scene.duration);
+
+        if (idx !== activeSceneIndex) {
+          activeSceneIndex = idx;
+          if (hfBgImg.getAttribute("src") !== scene.img) {
+            hfBgImg.setAttribute("src", scene.img);
+          }
+          hfSceneBadge.textContent = scene.badge;
+          hfCapTitle.textContent = scene.title;
+          hfCapBody.textContent = scene.body;
+          hfMobTitle.textContent = scene.title;
+          hfMobBody.textContent = scene.body;
+          hfMotionLayer.innerHTML = scene.buildHtml();
+
+          const pills = hfScenePills.querySelectorAll(".hf-scene-pill");
+          pills.forEach(function (el, i) {
+            el.classList.toggle("active", i === idx);
+          });
+          if (isPlaying && voiceEnabled) {
+            speakScene(scene);
+          }
+        }
+
+        hfBgImg.style.transform = scene.camera(p);
+        scene.update(p, hfMotionLayer);
+
+        const pct = (currentTime / totalDuration) * 100;
+        hfTrackFill.style.width = pct.toFixed(2) + "%";
+        hfThumb.style.left = pct.toFixed(2) + "%";
+        hfScrubber.setAttribute("aria-valuenow", String(Math.floor(currentTime)));
+        hfFrameReadout.textContent = fmtTime(currentTime) + " / " + fmtTime(totalDuration);
+        hfTimeText.textContent = "장면 " + (idx + 1) + " / " + SCENES.length + " · " + fmtTime(currentTime);
+      }
+
+      function tick(ts) {
+        if (!isPlaying || !isInView) {
+          rafId = null;
+          lastTs = null;
+          return;
+        }
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min(0.1, (ts - lastTs) / 1000);
+        lastTs = ts;
+        let nextT = currentTime + dt * speeds[speedIdx];
+        if (nextT >= totalDuration) nextT = 0;
+        renderAt(nextT);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function syncPlayButton() {
+        hfPlayBtn.textContent = isPlaying ? "⏸ 잠시 멈춤" : "▶ 재생하기";
+      }
+
+      function startPlayback() {
+        isPlaying = true;
+        syncPlayButton();
+        if (!rafId && isInView) {
+          lastTs = null;
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function pausePlayback() {
+        isPlaying = false;
+        syncPlayButton();
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (err) { /* ignore cancel state */ }
+        }
+      }
+
+      function jumpToScene(idx, autoPlay) {
+        const clamped = (idx + SCENES.length) % SCENES.length;
+        activeSceneIndex = -1;
+        renderAt(sceneStarts[clamped] + 0.01);
+        if (autoPlay) {
+          startPlayback();
+          if (voiceEnabled) speakScene(SCENES[clamped]);
+        }
+      }
+
+      hfPlayBtn.addEventListener("click", function () {
+        if (isPlaying) pausePlayback();
+        else startPlayback();
+      });
+
+      hfPrevBtn.addEventListener("click", function () {
+        jumpToScene(activeSceneIndex - 1, isPlaying);
+      });
+
+      hfNextBtn.addEventListener("click", function () {
+        jumpToScene(activeSceneIndex + 1, isPlaying);
+      });
+
+      hfSpeedBtn.addEventListener("click", function () {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        hfSpeedBtn.textContent = "속도 " + speedLabels[speedIdx];
+        showToast("재생 속도를 ‘" + speedLabels[speedIdx] + "’로 바꿨어요.");
+      });
+
+      hfVoiceBtn.addEventListener("click", function () {
+        voiceEnabled = !voiceEnabled;
+        hfVoiceBtn.classList.toggle("active-toggle", voiceEnabled);
+        hfVoiceBtn.textContent = voiceEnabled ? "🔊 읽어주기 켜짐" : "🔇 읽어주기 꺼짐";
+        if (voiceEnabled) {
+          speakScene(SCENES[Math.max(0, activeSceneIndex)]);
+        } else if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (err) { /* ignore */ }
+        }
+      });
+
+      hfFullBtn.addEventListener("click", function () {
+        const target = document.getElementById("theater");
+        if (!document.fullscreenElement) {
+          if (target && target.requestFullscreen) {
+            target.requestFullscreen().catch(function () {
+              showToast("이 화면에서는 전체화면을 열 수 없어요.", true);
+            });
+          } else {
+            showToast("이 브라우저는 전체화면 버튼을 지원하지 않아요.", true);
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {
+            showToast("전체화면 닫기에 실패했어요. ESC 키를 눌러 주세요.", true);
+          });
+        }
+      });
+
+      // 타임라인 스크러버 드래그
+      let scrubbing = false;
+      function scrubToEvent(e) {
+        const rect = hfScrubber.getBoundingClientRect();
+        const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+        const ratio = clamp01((clientX - rect.left) / rect.width);
+        renderAt(ratio * totalDuration);
+      }
+
+      hfScrubber.addEventListener("pointerdown", function (e) {
+        scrubbing = true;
+        if (hfScrubber.setPointerCapture) hfScrubber.setPointerCapture(e.pointerId);
+        scrubToEvent(e);
+      });
+      hfScrubber.addEventListener("pointermove", function (e) {
+        if (scrubbing) scrubToEvent(e);
+      });
+      hfScrubber.addEventListener("pointerup", function () { scrubbing = false; });
+      hfScrubber.addEventListener("pointercancel", function () { scrubbing = false; });
+
+      // 본문 각 삽화의 "🎬 이 장면 모션으로 보기" 버튼
+      document.querySelectorAll(".play-scene-link").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const sceneIdx = Number(btn.getAttribute("data-jump-scene")) || 0;
+          const theater = document.getElementById("theater");
+          if (theater) theater.scrollIntoView({ behavior: "smooth", block: "start" });
+          jumpToScene(sceneIdx, true);
+        });
+      });
+
+      // 키보드 단축키 (입력 칸에 커서가 없을 때만)
+      document.addEventListener("keydown", function (e) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (isPlaying) pausePlayback();
+          else startPlayback();
+        } else if (e.code === "ArrowRight") {
+          jumpToScene(activeSceneIndex + 1, isPlaying);
+        } else if (e.code === "ArrowLeft") {
+          jumpToScene(activeSceneIndex - 1, isPlaying);
+        }
+      });
+
+      // 극장이 화면 밖으로 내려가면 CPU 절약 일시정지, 돌아오면 재개
+      if ("IntersectionObserver" in window && hfStage) {
+        const ioTheater = new IntersectionObserver(function (entries) {
+          isInView = entries[0].isIntersecting;
+          if (isInView && isPlaying && !rafId) {
+            lastTs = null;
+            rafId = requestAnimationFrame(tick);
+          } else if (!isInView && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }, { threshold: 0.15 });
+        ioTheater.observe(hfStage);
+      }
+
+      // 초기 프레임 렌더 + 자동 재생 시작
+      renderAt(0);
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        pausePlayback();
+      } else {
+        startPlayback();
+      }
+
+      // ============================================================
+      // 2. 스크롤 등장 모션 (본문 카드)
+      // ============================================================
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const ioReveal = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              ioReveal.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06 });
+        reveals.forEach(function (el) { ioReveal.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("visible"); });
+      }
+
+      // ============================================================
+      // 3. 글자 크기 3단계 조절
+      // ============================================================
+      const htmlEl = document.documentElement;
+      const fontBtns = document.querySelectorAll(".font-btn");
+      function applyFont(size, save) {
+        if (size === "large" || size === "xlarge") {
+          htmlEl.setAttribute("data-font", size);
+        } else {
+          htmlEl.removeAttribute("data-font");
+          size = "normal";
+        }
+        fontBtns.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-size") === size);
+        });
+        if (save) safeStoreSet(STORAGE_FONT, size);
+      }
+      fontBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyFont(btn.getAttribute("data-size"), true);
+        });
+      });
+      const savedFont = safeStoreGet(STORAGE_FONT, "normal");
+      applyFont(savedFont, false);
+
+      // ============================================================
+      // 4. 단계 완료 & 준비물 체크리스트
+      // ============================================================
+      const stepChecks = document.querySelectorAll(".step-done-check");
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
+      let savedSteps = {};
+      try {
+        savedSteps = JSON.parse(safeStoreGet(STORAGE_STEPS, "{}"));
+      } catch (err) {
+        savedSteps = {};
+      }
+
+      function updateProgress() {
+        let doneCount = 0;
+        const total = stepChecks.length;
+        stepChecks.forEach(function (chk) {
+          const id = chk.getAttribute("data-step");
+          const card = document.getElementById(id);
+          const toc = document.querySelector('[data-toc="' + id + '"]');
+          if (chk.checked) {
+            doneCount += 1;
+            if (card) card.classList.add("is-done");
+            if (toc) toc.classList.add("done");
+          } else {
+            if (card) card.classList.remove("is-done");
+            if (toc) toc.classList.remove("done");
+          }
+        });
+        const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+        if (progressFill) progressFill.style.width = pct + "%";
+        if (progressText) {
+          if (doneCount === total) {
+            progressText.textContent = "🎉 와! " + total + "개 단계를 모두 마치셨어요! 이제 당당한 바이마 사장님이세요!";
+          } else {
+            progressText.textContent = "지금까지 " + total + "개 단계 중 " + doneCount + "개 완료했어요 (" + pct + "%)";
+          }
+        }
+      }
+
+      stepChecks.forEach(function (chk) {
+        const id = chk.getAttribute("data-step");
+        if (savedSteps[id]) chk.checked = true;
+        chk.addEventListener("change", function () {
+          savedSteps[id] = chk.checked;
+          safeStoreSet(STORAGE_STEPS, JSON.stringify(savedSteps));
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      const prepChecks = document.querySelectorAll(".prep-check");
+      let savedPrep = {};
+      try {
+        savedPrep = JSON.parse(safeStoreGet(STORAGE_PREP, "{}"));
+      } catch (err) {
+        savedPrep = {};
+      }
+
+      prepChecks.forEach(function (chk) {
+        const id = chk.getAttribute("data-prep");
+        const label = chk.closest(".prep-item");
+        if (savedPrep[id]) {
+          chk.checked = true;
+          if (label) label.classList.add("checked");
+        }
+        chk.addEventListener("change", function () {
+          savedPrep[id] = chk.checked;
+          if (label) label.classList.toggle("checked", chk.checked);
+          safeStoreSet(STORAGE_PREP, JSON.stringify(savedPrep));
+        });
+      });
+
+      const resetBtn = document.getElementById("resetProgress");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          stepChecks.forEach(function (c) { c.checked = false; });
+          prepChecks.forEach(function (c) {
+            c.checked = false;
+            const lb = c.closest(".prep-item");
+            if (lb) lb.classList.remove("checked");
+          });
+          savedSteps = {};
+          savedPrep = {};
+          safeStoreRemove(STORAGE_STEPS);
+          safeStoreRemove(STORAGE_PREP);
+          updateProgress();
+          showToast("체크 표시를 모두 처음 상태로 되돌렸어요.");
+        });
+      }
+
+      // ============================================================
+      // 5. 일본어 단골 문장 원클릭 복사
+      // ============================================================
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const txt = btn.getAttribute("data-copy") || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              const old = btn.textContent;
+              btn.textContent = "복사됐어요 ✓";
+              showToast("일본어 문장을 복사했어요! 바이마 화면에 붙여넣기 하시면 돼요.");
+              setTimeout(function () { btn.textContent = old; }, 1600);
+            }).catch(function () {
+              showToast("자동 복사가 막혀 있어요. 일본어 글자를 길게 눌러 복사해 주세요.", true);
+            });
+          } else {
+            showToast("이 브라우저는 자동 복사를 지원하지 않아, 글자를 직접 선택해 복사해 주세요.", true);
+          }
+        });
+      });
+
+      // ============================================================
+      // 6. 쉬운 가격 계산기
+      // ============================================================
+      const cCost = document.getElementById("cCost");
+      const cShip = document.getElementById("cShip");
+      const cProfit = document.getElementById("cProfit");
+      const cRate = document.getElementById("cRate");
+      const cFee = document.getElementById("cFee");
+      const calcOutJpy = document.getElementById("calcOutJpy");
+      const calcOutDetail = document.getElementById("calcOutDetail");
+
+      function recalc() {
+        const cost = Math.max(0, Number(cCost.value) || 0);
+        const ship = Math.max(0, Number(cShip.value) || 0);
+        const profit = Math.max(0, Number(cProfit.value) || 0);
+        const rate100 = Math.max(100, Number(cRate.value) || 930);
+        const feePct = Math.min(50, Math.max(0, Number(cFee.value) || 0));
+
+        const baseKrw = cost + ship + profit;
+        const sellKrw = baseKrw / (1 - feePct / 100);
+        const rawJpy = (sellKrw / rate100) * 100;
+        const roundedJpy = Math.ceil(rawJpy / 100) * 100;
+        const finalKrw = Math.round((roundedJpy / 100) * rate100);
+        const feeKrw = Math.round(finalKrw * (feePct / 100));
+
+        const dutyNote = roundedJpy <= 16666
+          ? "일반 품목 기준 일본 관세 면제 범위(16,666엔 이하)예요 · 단 가죽/니트는 예외"
+          : "16,666엔이 넘어 일본 관세가 나올 수 있으니 ‘관세 포함/별도’를 꼭 표시하세요";
+
+        calcOutJpy.textContent = "약 " + roundedJpy.toLocaleString("ko-KR") + "엔";
+        calcOutDetail.textContent =
+          "원화 환산 약 " + finalKrw.toLocaleString("ko-KR") + "원 (바이마 수수료 약 " +
+          feeKrw.toLocaleString("ko-KR") + "원 포함) · " + dutyNote;
+      }
+
+      [cCost, cShip, cProfit, cRate, cFee].forEach(function (el) {
+        if (el) el.addEventListener("input", recalc);
+      });
+      recalc();
+
+      // ============================================================
+      // 7. 맨 위로 버튼
+      // ============================================================
+      const topFab = document.getElementById("topFab");
+      window.addEventListener("scroll", function () {
+        if (topFab) {
+          topFab.classList.toggle("show", window.scrollY > 380);
+        }
+      }, { passive: true });
+      if (topFab) {
+        topFab.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
