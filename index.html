@@ -86,6 +86,58 @@
       gap: 10px;
     }
 
+    .series-tabs {
+      display: inline-flex;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .series-tab {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      color: var(--text-soft);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .series-tab:hover { background: rgba(255, 255, 255, 0.7); color: var(--text); }
+    .series-tab.active { background: var(--accent); color: #ffffff; box-shadow: 0 2px 8px rgba(184, 74, 39, 0.24); }
+
+    .next-banner {
+      background: linear-gradient(135deg, #eef6f1 0%, #fffdf9 100%);
+      border: 1.5px solid #bfe0d1;
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .next-banner h3 { margin: 0 0 4px; font-size: 1.12rem; color: var(--green); }
+    .next-banner p { margin: 0; font-size: 0.9rem; color: var(--text-soft); }
+    .next-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--green);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .next-btn:hover { background: #1a513b; }
+
     .brand-mini {
       display: flex;
       align-items: center;
@@ -1320,10 +1372,11 @@
 
     /* 반응형 (휴대폰 최적화) */
     @media (max-width: 720px) {
-      .topbar-inner { padding: 8px 12px; gap: 6px; }
+      .topbar-inner { padding: 8px 10px; gap: 6px; }
+      .series-tab { font-size: 11.5px; padding: 5px 9px; }
       .brand-mini { font-size: 0.86rem; }
       .hide-mobile { display: none !important; }
-      .font-btn { font-size: 12px; padding: 5px 8px; }
+      .font-btn { font-size: 11.5px; padding: 5px 7px; }
       .hero { padding: 22px 18px; }
       .hero h1 { font-size: 1.46rem; }
 
@@ -1377,10 +1430,10 @@
   <!-- 상단 고정 도우미 바 -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand-mini">
-        <span class="brand-dot"></span>
-        바이마 10단계 모션 그림책
-      </a>
+      <nav class="series-tabs" aria-label="안내서 편 전환">
+        <a href="index.html" class="series-tab active" aria-current="page">📘 1편 · 기본 개념</a>
+        <a href="practice.html" class="series-tab">🚀 2편 · 우리 실전 운영</a>
+      </nav>
       <div class="controls">
         <a href="#theater" class="top-pill-btn hide-mobile">🎬 모션 극장</a>
         <div class="font-group" role="group" aria-label="글자 크기 조절">
@@ -2052,6 +2105,15 @@
           <p class="gloss-def">주문 들어온 물건을 품절 안 내고 제대로 보내준 비율(가게 신용 점수)이에요.</p>
         </div>
       </div>
+    </section>
+
+    <!-- 다음 편(2편: 실전 운영 12단계) 연결 배너 -->
+    <section class="next-banner reveal">
+      <div>
+        <h3>🚀 기본 개념은 끝! 이제 ‘우리가 실제로 매일 하는 일’ 보러 가요</h3>
+        <p>잘 파는 셀러 찾기 → 한국 정품 소싱처 매칭 → AI 사진 20장 → 아침·저녁 경쟁가 −100엔 조정 → 30분 재고감시 → 배대지 발송까지 실전 12단계!</p>
+      </div>
+      <a href="practice.html" class="next-btn">2편 · 우리 실전 운영 12단계 보기 →</a>
     </section>
 
     <footer>
